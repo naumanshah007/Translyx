@@ -1,78 +1,90 @@
-export interface NavSubItem {
+/**
+ * Site navigation: four top-level items, used by the header, the phone menu
+ * and the footer. Every public page stays reachable from here.
+ */
+
+export interface NavLink {
   label: string;
   href: string;
   description?: string;
-  /** Product availability or pipeline capability stage — drives the status dot */
-  status?: "available" | "pilot" | "pipeline" | "evaluation" | "development" | "future";
-  badge?: string;
-  /** Optional section header — consecutive items with the same group render under one heading */
-  group?: string;
+}
+
+export interface NavGroup {
+  title?: string;
+  links: NavLink[];
 }
 
 export interface NavItem {
   label: string;
-  href: string;
-  description?: string;
-  subItems?: NavSubItem[];
+  /** Set for a plain link. Items with groups open a menu instead. */
+  href?: string;
+  groups?: NavGroup[];
+  /** Path prefixes that mark this item as current. */
+  match: string[];
 }
 
 export const navigation: NavItem[] = [
   {
-    label: "Privexa",
-    href: "/privexa",
-    description: "The control boundary for the AI era",
-    subItems: [
-      { label: "Privexa overview", href: "/privexa", description: "Enterprise AI privacy & control" },
-      { label: "Digital pathology / WSI", href: "/privexa/wsi", description: "Whole-slide privacy — under validation", badge: "Validation" },
-      { label: "Platform & API", href: "/privexa/platform", description: "Embed Privexa in your product" },
-      { label: "Deployment", href: "/privexa/deployment", description: "Hosted, private cloud, on-premises" },
-      { label: "Trust & product status", href: "/trust", description: "Architecture and capability maturity" },
-    ],
-  },
-  {
-    label: "CerviGrade",
-    href: "/cervigrade",
-    description: "Governed cervical screening decision support",
-    subItems: [
-      { label: "CerviGrade overview", href: "/cervigrade", description: "Guideline-aligned screening decision support", badge: "Validation" },
-      { label: "Decision traceability", href: "/cervigrade#traceability", description: "Source-to-decision reasoning" },
-      { label: "Open demonstration ↗", href: "https://screening.translyx.co.nz", description: "Synthetic data · provisional outputs" },
-      { label: "Discuss clinical evaluation", href: "/contact?topic=cervigrade" },
-    ],
-  },
-  {
-    label: "Digital Pathology",
-    href: "/digital-pathology",
-    description: "Partner pathology AI & workflow technology",
-    subItems: [
-      { label: "Aiforia Digital Pathology AI", href: "/products/aiforia", description: "Authorised partner solution for New Zealand", status: "available" },
-      { label: "Algoscope", href: "/products/algoscope", description: "Surgery-to-pathology workflow automation", status: "available", badge: "Partner product" },
-      { label: "Slide privacy (Privexa)", href: "/privexa/wsi", description: "Privacy controls for whole-slide images" },
-    ],
-  },
-  {
-    label: "Innovation",
-    href: "/pipeline",
-    description: "Emerging diagnostics and translational technology",
-    subItems: [
-      { label: "Diagnostic innovation pipeline", href: "/pipeline#diagnostic-innovation", description: "AMR, sepsis, POCT, oncology, cardiac & more" },
-      { label: "Trace", href: "/pipeline/trace", description: "Reviewer-gated synthetic control workflows", status: "evaluation", group: "Research capabilities" },
+    label: "Products",
+    match: ["/privexa", "/cervigrade", "/digital-pathology", "/products", "/pipeline", "/partners"],
+    groups: [
+      {
+        title: "We build",
+        links: [
+          { label: "Privexa", href: "/privexa", description: "Use AI without sharing private details" },
+          { label: "Privexa for pathology slides", href: "/privexa/wsi", description: "Under validation" },
+          { label: "Platform and API", href: "/privexa/platform", description: "Put Privexa inside your product" },
+          { label: "Deployment", href: "/privexa/deployment", description: "Hosted, private cloud or on-premises" },
+          { label: "CerviGrade", href: "/cervigrade", description: "Cervical screening support, under clinical validation" },
+        ],
+      },
+      {
+        title: "We bring to New Zealand",
+        links: [
+          { label: "Digital pathology", href: "/digital-pathology", description: "How our pathology tools fit together" },
+          { label: "Aiforia", href: "/products/aiforia", description: "AI-assisted digital pathology" },
+          { label: "Algoscope", href: "/products/algoscope", description: "Sample tracking from surgery to lab" },
+          { label: "All partner products", href: "/products" },
+          { label: "Partners", href: "/partners", description: "Who we work with, and how to join" },
+        ],
+      },
+      {
+        title: "In research",
+        links: [
+          { label: "New diagnostics", href: "/pipeline", description: "Resistant infections, sepsis, cancer and more" },
+          { label: "Trace", href: "/pipeline/trace", description: "Reviewed evidence for clinical studies, under evaluation" },
+        ],
+      },
     ],
   },
   {
     label: "Solutions",
-    href: "/solutions",
-    description: "By industry, and our partner network",
-    subItems: [
-      { label: "Healthcare & pathology", href: "/solutions#healthcare" },
-      { label: "Financial services", href: "/solutions#financial-services" },
-      { label: "Government & public sector", href: "/solutions#government" },
-      { label: "Research & life sciences", href: "/solutions#research" },
-      { label: "Enterprise AI", href: "/solutions#enterprise" },
-      { label: "Partners", href: "/partners", description: "The Translyx partner network", group: "Partners" },
+    match: ["/solutions"],
+    groups: [
+      {
+        links: [
+          { label: "Healthcare and pathology", href: "/solutions#healthcare" },
+          { label: "Financial services", href: "/solutions#financial-services" },
+          { label: "Government and public sector", href: "/solutions#government" },
+          { label: "Research and life sciences", href: "/solutions#research" },
+          { label: "AI for the whole organisation", href: "/solutions#enterprise" },
+        ],
+      },
     ],
   },
-  { label: "Resources", href: "/resources", description: "Videos, guides and FAQs" },
-  { label: "About", href: "/company", description: "About Translyx" },
-  { label: "Contact", href: "/contact", description: "Talk to Translyx" },
+  { label: "Trust", href: "/trust", match: ["/trust"] },
+  {
+    label: "Company",
+    match: ["/company", "/news", "/resources", "/contact"],
+    groups: [
+      {
+        links: [
+          { label: "About Translyx", href: "/company" },
+          { label: "News", href: "/news" },
+          { label: "Videos, guides and FAQs", href: "/resources" },
+          { label: "Contact", href: "/contact" },
+        ],
+      },
+    ],
+  },
 ];

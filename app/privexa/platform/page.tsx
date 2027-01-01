@@ -1,7 +1,6 @@
-import { pageMetadata } from "@/lib/metadata";
 import { PrivexaSubnav } from "@/components/privexa/Chrome";
-import { PxCta, PxHeading, PxSection, StatusBadge } from "@/components/privexa/ui";
-import { PxFinalCta } from "@/components/privexa/FinalCta";
+import { ClosingCta, FlowStrip, IconGrid, PageHero, Section } from "@/components/site/blocks";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Privexa Platform & API — Embedded AI Privacy",
@@ -11,89 +10,57 @@ export const metadata = pageMetadata({
   keywords: ["privacy API", "embedded AI privacy", "secure AI gateway API", "OEM privacy layer", "healthcare AI privacy"],
 });
 
-const flow = [
-  { title: "Your platform", body: "Text, documents, images or slides from your product." },
-  { title: "Privexa privacy API / service", body: "Policy-driven detection and protection.", accent: true },
-  { title: "Protected representation", body: "Only what the task requires." },
-  { title: "AI · analytics · sharing", body: "Your models, partners or approved providers." },
-  { title: "Controlled result", body: "Reconstructed for authorised users." },
-];
-
-const audiences = [
-  "Digital pathology platforms",
-  "Healthcare software",
-  "Enterprise AI applications",
-  "Research platforms",
-  "SaaS vendors",
-];
-
-const models = [
-  { title: "API integration", body: "Call Privexa from your services for protected AI interaction." },
-  { title: "Embedded privacy", body: "Make the privacy boundary part of your own product workflow." },
-  { title: "OEM / white-label", body: "Offer Privexa capability under your product experience, by agreement." },
-  { title: "Private deployment", body: "Run Privexa alongside your platform in your own environment." },
-];
-
 export default function PlatformPage() {
   return (
-    <div className="bg-white">
+    <>
       <PrivexaSubnav />
-      <section className="pb-20 pt-16 sm:pb-28 sm:pt-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <StatusBadge status="controlled" />
-          <PxHeading
-            as="h1"
-            className="mt-6"
-            eyebrow="Privexa Platform & API"
-            title="Make Privexa the privacy layer inside your product."
-            body="For software vendors and platforms that need AI capability without inheriting their customers' disclosure risk."
-          />
-          <div className="mt-10">
-            <PxCta href="/privexa/demo?interest=platform">Discuss Platform Integration</PxCta>
-          </div>
+      <PageHero
+        title="Add AI to your product, with privacy built in."
+        lead={<p>The Privexa API protects your customers’ private details before your software calls an AI model.</p>}
+        primary={{ label: "Discuss an integration", href: "/privexa/demo?interest=platform" }}
+        note={<p>Available on request.</p>}
+      >
+        <FlowStrip
+          label="How a request moves"
+          items={[
+            { title: "Your software", body: "Sends text, documents, images or slides to Privexa." },
+            { title: "Privexa", body: "Finds and protects private details, following your customer’s rules." },
+            { title: "Any approved AI", body: "Gets only the protected version. The real details go back in before your user sees the answer." },
+          ]}
+        />
+      </PageHero>
 
-          <ol className="mt-16 grid gap-2 lg:grid-cols-5" aria-label="Integration architecture">
-            {flow.map((f, i) => (
-              <li
-                key={f.title}
-                className={`relative rounded-2xl border p-5 ${f.accent ? "border-[#A50E28]/40 bg-[#A50E28]/[0.04]" : "border-black/10"}`}
-              >
-                <span className="font-mono text-[11px] text-slate-600">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className={`mt-4 text-sm font-semibold ${f.accent ? "text-[#A50E28]" : "text-[#0B0B0C]"}`}>{f.title}</h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{f.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section id="models" title="Four ways to work with us" lead={<p>Scope, service levels and commercial terms are agreed with each partner.</p>}>
+        <IconGrid
+          columns={4}
+          items={[
+            { icon: "api", title: "Use the API", body: "Call Privexa from your own services." },
+            { icon: "cube", title: "Build it in", body: "Make protection a step in your product’s workflow." },
+            { icon: "link", title: "Offer it as yours", body: "Provide Privexa under your own brand, by agreement." },
+            { icon: "server", title: "Run it beside yours", body: "Deploy Privexa privately, next to your platform." },
+          ]}
+        />
+      </Section>
 
-      <PxSection tone="charcoal" labelledBy="who">
-        <PxHeading id="who" eyebrow="Who it's for" title="Built for platforms that handle sensitive data." />
-        <ul className="mt-10 flex flex-wrap gap-2">
-          {audiences.map((a) => (
-            <li key={a} className="rounded-full border border-black/15 px-4 py-2 text-sm text-slate-800">{a}</li>
-          ))}
-        </ul>
-      </PxSection>
+      <Section id="who" title="Made for software that holds sensitive data" tone="soft">
+        <IconGrid
+          columns={5}
+          items={[
+            { icon: "slide", title: "Digital pathology" },
+            { icon: "hospital", title: "Healthcare software" },
+            { icon: "chat", title: "Workplace AI tools" },
+            { icon: "flask", title: "Research platforms" },
+            { icon: "cloud", title: "Online software vendors" },
+          ]}
+        />
+      </Section>
 
-      <PxSection labelledBy="models">
-        <PxHeading id="models" eyebrow="Commercial models" title="Integrate the way your product needs." />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {models.map((m) => (
-            <li key={m.title} className="rounded-2xl border border-black/10 p-6">
-              <h3 className="font-semibold text-[#0B0B0C]">{m.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{m.body}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-xs text-slate-600">Integration scope, SLAs and commercial terms are agreed per partner.</p>
-      </PxSection>
-
-      <PxFinalCta
-        title="Bring the privacy boundary into your platform."
-        primary={{ label: "Discuss Platform Integration", href: "/privexa/demo?interest=platform" }}
+      <ClosingCta
+        title="Let’s look at your integration together."
+        body="Tell us what your product does and which data it handles. We usually reply within two business days."
+        primary={{ label: "Discuss an integration", href: "/privexa/demo?interest=platform" }}
         secondary={{ label: "Deployment options", href: "/privexa/deployment" }}
       />
-    </div>
+    </>
   );
 }

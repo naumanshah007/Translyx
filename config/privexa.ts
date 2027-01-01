@@ -9,11 +9,11 @@
 export type CapabilityStatus = "available" | "pilot" | "controlled" | "validation" | "research";
 
 export const statusMeta: Record<CapabilityStatus, { label: string; description: string }> = {
-  available: { label: "Available", description: "Built and available for organisation use, subject to commercial agreement." },
-  pilot: { label: "Pilot", description: "Available to selected organisations in supervised pilots." },
-  controlled: { label: "Controlled access", description: "Built and available on request, with access granted per organisation." },
-  validation: { label: "Under validation", description: "Developed capability currently undergoing extended testing and qualification." },
-  research: { label: "Research", description: "Exploratory work. Not offered for operational use." },
+  available: { label: "Available", description: "Built and ready for organisations to use, under a commercial agreement." },
+  pilot: { label: "Pilot", description: "In use with selected organisations, with our supervision." },
+  controlled: { label: "Available on request", description: "Built and working. Access is granted one organisation at a time." },
+  validation: { label: "Under validation", description: "Built, and now going through extended testing." },
+  research: { label: "Research", description: "Early work. Not offered for everyday use." },
 };
 
 export const privexaTagline = "The Control Boundary for the AI Era";
@@ -75,35 +75,35 @@ export const modules: {
   {
     id: "secure-ai",
     name: "Privexa Secure AI",
-    summary: "Protected conversational AI with controlled reconstruction.",
+    summary: "Chat with approved AI models while private details stay protected.",
     includes: ["Secure Chat", "AI gateway", "Approved-model routing"],
     status: "controlled",
   },
   {
     id: "documents",
     name: "Privexa Documents & Knowledge",
-    summary: "Work with reports and organisation knowledge without over-disclosure.",
+    summary: "Ask questions of your files and knowledge without exposing who is in them.",
     includes: ["File Chat", "Document Intelligence", "Knowledge base / protected RAG"],
     status: "controlled",
   },
   {
     id: "image-privacy",
     name: "Privexa Image Privacy",
-    summary: "Detect, review and protect identifying content in standard images.",
+    summary: "Find, check and cover anything in a picture that identifies a person.",
     includes: ["Privacy detection", "Reviewer regions", "Protected derivatives"],
     status: "controlled",
   },
   {
     id: "large-images",
     name: "Privexa Large Image Processing",
-    summary: "Durable, tiled privacy workflows for very large raster images.",
+    summary: "The same protection for very large images, handled in tiles.",
     includes: ["Tiled processing", "Reviewer regions", "Protected derivatives"],
     status: "controlled",
   },
   {
     id: "wsi",
     name: "Privexa WSI",
-    summary: "Privacy controls for whole-slide pathology — developed capability under validation.",
+    summary: "Covers the label, previews and hidden details of pathology slides.",
     includes: ["Label, macro & thumbnail", "Identifying metadata", "Interactive slide review"],
     status: "validation",
     href: "/privexa/wsi",
@@ -111,21 +111,21 @@ export const modules: {
   {
     id: "scribe",
     name: "Privexa Scribe",
-    summary: "Private, local transcription feeding protected downstream AI workflows.",
+    summary: "Turns speech into text locally, then protects it before any AI sees it.",
     includes: ["Local transcription", "Protected summarisation", "Human review"],
     status: "pilot",
   },
   {
     id: "governance",
     name: "Privexa Governance",
-    summary: "Organisation controls, audit evidence and evaluation.",
+    summary: "Your rules, your approved models, and a record of every request.",
     includes: ["Audit trail", "Policy & provider controls", "Evaluation / benchmarks"],
     status: "controlled",
   },
   {
     id: "api",
     name: "Privexa API / Gateway",
-    summary: "Embed the privacy boundary inside your own platform.",
+    summary: "Put the same protection inside your own software.",
     includes: ["Protected programmatic AI", "Gateway access", "Integration support"],
     status: "controlled",
     href: "/privexa/platform",
@@ -136,54 +136,54 @@ export const modules: {
 export const providers = ["OpenAI", "Anthropic Claude", "Google Gemini", "Private / self-hosted models"];
 
 export const trustControls = [
-  { title: "Tenant isolation", body: "Each organisation's data, policy and authority are explicitly scoped." },
-  { title: "Server-authoritative model policy", body: "Approved providers and models are enforced on the server, not chosen by the client." },
-  { title: "Versioned privacy authority", body: "Protection is derived from versioned state. Reprocessing creates new authority." },
-  { title: "Exact protected-version approval", body: "Approval is bound to the exact protected representation. Stale approvals do not silently transfer." },
-  { title: "Audited AI egress", body: "Evidence of exactly which protected representation was authorised to leave the boundary." },
-  { title: "Fail-closed protection", body: "When protection cannot be established, the workflow stops rather than sending raw data." },
-  { title: "Controlled reconstruction", body: "Original context is restored only for authorised users, inside the boundary." },
+  { title: "Kept separate", body: "Each organisation's data, rules and permissions are held apart from every other organisation's." },
+  { title: "Rules enforced on the server", body: "Only approved AI models can be used. A person's browser cannot override that." },
+  { title: "Versioned protection", body: "Every protected copy is tied to a version. Processing something again creates a new version." },
+  { title: "Exact approval", body: "An approval covers one exact version. If anything changes, it needs a new approval." },
+  { title: "Recorded requests", body: "You can see exactly which protected version was cleared to leave." },
+  { title: "Stops when unsure", body: "If protection cannot be confirmed, the request stops. The original is not sent." },
+  { title: "Controlled restore", body: "Real details are put back only for authorised people, inside your boundary." },
 ];
 
 export const videos = [
-  { id: "regVAYdK45s", title: "Privexa — The Control Boundary for the AI Era" },
-  { id: "p5hsBdF9XhA", title: "Privexa — Use AI Without Losing Control of Sensitive Data" },
-  { id: "1IAJLIRcO1A", title: "Privexa — Minimum Disclosure. Maximum AI Utility" },
+  { id: "regVAYdK45s", title: "Privexa: an introduction" },
+  { id: "p5hsBdF9XhA", title: "Use AI without losing control of sensitive data" },
+  { id: "1IAJLIRcO1A", title: "Share less, and still get useful answers" },
 ];
 
 export const industries = [
   {
     id: "healthcare",
-    title: "Healthcare & pathology",
-    body: "Clinical text, reports, medical imaging and pathology workflows.",
+    title: "Healthcare and pathology",
+    body: "Clinical notes, reports, medical images and pathology slides.",
   },
   {
     id: "financial-services",
     title: "Financial services",
-    body: "Customer information, transaction data, case files and regulated AI use.",
+    body: "Customer details, transactions and case files.",
   },
   {
     id: "government",
-    title: "Government & public sector",
-    body: "Sensitive organisational information and governed AI access.",
+    title: "Government and public sector",
+    body: "Sensitive information and controlled staff access to AI.",
   },
   {
     id: "research",
-    title: "Research & life sciences",
-    body: "Documents, datasets and clinical or research workflows.",
+    title: "Research and life sciences",
+    body: "Documents, datasets and clinical studies.",
   },
   {
     id: "enterprise",
-    title: "Enterprise AI",
-    body: "Organisation-wide AI access with controlled disclosure.",
+    title: "AI for the whole organisation",
+    body: "One controlled way for everyone to use AI at work.",
   },
 ];
 
 export const deploymentModels = [
-  { title: "Managed / hosted", body: "Operated by Translyx. Subject to commercial availability." },
-  { title: "Private cloud", body: "Deployed into a customer-controlled cloud environment." },
-  { title: "On-premises", body: "Deployed on customer infrastructure." },
-  { title: "Restricted / isolated", body: "For restricted environments, where supported and agreed." },
+  { title: "Hosted by us", body: "Translyx runs it for you. Subject to commercial availability." },
+  { title: "Your private cloud", body: "Runs in a cloud environment that you control." },
+  { title: "On your premises", body: "Runs on your own servers." },
+  { title: "Restricted sites", body: "For isolated environments, where supported and agreed." },
 ];
 
 export const demoInterests = [

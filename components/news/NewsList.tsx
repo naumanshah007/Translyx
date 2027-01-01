@@ -1,60 +1,44 @@
 "use client";
 
-import { Suspense, useCallback, useMemo, useState, useEffect, useRef, useLayoutEffect } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Newspaper, RefreshCw } from "lucide-react";
-import type { NewsItem, NewsRegion } from "@/config/news";
-import { newsRegions, newsTopics } from "@/config/news";
-import { NewsSpotlight } from "@/components/news/NewsSpotlight";
-import { NewsWall } from "@/components/news/NewsWall";
-import { ChipButton } from "@/components/ui/Chip";
-import { cn, timeAgo } from "@/lib/utils";
 
-const SPOTLIGHT_COUNT = 5;
+import { buttonStyles } from "@/components/ui/buttonStyles";
+import { choice, choiceOff, choiceOn, field } from "@/components/ui/fieldStyles";
+import { newsRegionLabel, newsRegions, newsTopicLabel, newsTopics, type NewsItem, type NewsRegion } from "@/config/news";
+import { cn } from "@/lib/utils";
 
-function isRegion(v: string | null): v is NewsRegion {
-  return v === "new-zealand" || v === "australia" || v === "global";
-}
+const PAGE_SIZE = 8;
 
-/**
- * Reads ?region/?topic and pushes them into NewsList state. Isolated in its own
- * Suspense boundary (rendered by the parent) with a null fallback, so the
- * `useSearchParams()` client-only bailout stays contained here and the rest of
- * the feed still renders server-side — no visible "Loading…" in the HTML.
- */
-function UrlFilterSync({
-  onParams,
-}: {
-  onParams: (region: NewsRegion | "all", topic: string | "all") => void;
-}) {
-  const searchParams = useSearchParams();
-  const region = searchParams.get("region");
-  const topic = searchParams.get("topic");
-  useEffect(() => {
-    onParams(isRegion(region) ? region : "all", topic ?? "all");
-  }, [region, topic, onParams]);
+const isRegion = (v: string | null): v is NewsRegion => newsRegions.some((r) => r.value === v);
+
+/** Reads ?region and ?topic. Kept in its own Suspense boundary so the list still renders on the server. */
+function UrlFilterSync({ onParams }: { onParams: (region: NewsRegion | "all", topic: string) => void }) {
+  const params = useSearchParams();
+  const region = params.get("region");
+  const topic = params.get("topic");
+  useEffect(() => onParams(isRegion(region) ? region : "all", topic ?? "all"), [region, topic, onParams]);
   return null;
 }
 
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "Pacific/Auckland" });
+
 export function NewsList({ items }: { items: NewsItem[] }) {
-  // Default to the full feed so the server-rendered HTML shows everything. The
-  // Suspense-isolated UrlFilterSync below applies any ?region/?topic deep-link
-  // (and reacts to in-app nav changes) after hydration.
   const [region, setRegion] = useState<NewsRegion | "all">("all");
-  const [topic, setTopic] = useState<string | "all">("all");
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
-  const tabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [topic, setTopic] = useState("all");
+  const [count, setCount] = useState(PAGE_SIZE);
 
-  const lastRefreshed = useMemo(() => {
-    if (items.length === 0) return null;
-    const latest = items.reduce((max, item) => (Date.parse(item.generatedAt) > Date.parse(max) ? item.generatedAt : max), items[0].generatedAt);
-    return timeAgo(latest);
-  }, [items]);
+  const onParams = useCallback((r: NewsRegion | "all", t: string) => {
+    setRegion(r);
+    setTopic(t);
+  }, []);
 
-  const updateUrl = (next: { region?: NewsRegion | "all"; topic?: string | "all" }) => {
+  const change = (nextRegion: NewsRegion | "all", nextTopic: string) => {
+    setRegion(nextRegion);
+    setTopic(nextTopic);
+    setCount(PAGE_SIZE);
     const params = new URLSearchParams(window.location.search);
-    const nextRegion = next.region ?? region;
-    const nextTopic = next.topic ?? topic;
     if (nextRegion === "all") params.delete("region");
     else params.set("region", nextRegion);
     if (nextTopic === "all") params.delete("topic");
@@ -63,132 +47,77 @@ export function NewsList({ items }: { items: NewsItem[] }) {
     window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   };
 
-  const onRegion = (r: NewsRegion | "all") => {
-    setRegion(r);
-    updateUrl({ region: r });
-  };
-  const onTopic = (t: string | "all") => {
-    setTopic(t);
-    updateUrl({ topic: t });
-  };
-
-  // Stable so UrlFilterSync's effect doesn't re-fire on every render.
-  const handleParams = useCallback((r: NewsRegion | "all", t: string | "all") => {
-    setRegion(r);
-    setTopic(t);
-  }, []);
-
-  const filtered = useMemo(() => {
-    return items.filter((item) => {
-      if (region !== "all" && item.region !== region) return false;
-      if (topic !== "all" && !item.topics.includes(topic)) return false;
-      return true;
-    });
-  }, [items, region, topic]);
-
-  // Items arrive newest-first from getNewsItems(); the spotlight plays the
-  // top stories and the live wall streams the rest in a continuous loop.
-  const spotlightItems = useMemo(() => filtered.slice(0, SPOTLIGHT_COUNT), [filtered]);
-  const wallItems = useMemo(() => filtered.slice(SPOTLIGHT_COUNT), [filtered]);
-
-  const regionTabs: { value: NewsRegion | "all"; label: string; count: number }[] = [
-    { value: "all", label: "All", count: items.length },
-    ...newsRegions.map((r) => ({ value: r.value, label: r.label, count: items.filter((i) => i.region === r.value).length })),
-  ];
-
-  useLayoutEffect(() => {
-    const el = tabRefs.current.get(region);
-    if (el) setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [region, tabRefs]);
+  const filtered = useMemo(
+    () => items.filter((i) => (region === "all" || i.region === region) && (topic === "all" || i.topics.includes(topic))),
+    [items, region, topic]
+  );
+  const visible = filtered.slice(0, count);
+  const regions: { value: NewsRegion | "all"; label: string }[] = [{ value: "all", label: "Everywhere" }, ...newsRegions];
 
   return (
     <div>
-      {/* URL ↔ filter sync, isolated so its client-only render doesn't pull the
-          feed out of the server-rendered HTML. */}
       <Suspense fallback={null}>
-        <UrlFilterSync onParams={handleParams} />
+        <UrlFilterSync onParams={onParams} />
       </Suspense>
 
-      {/* Region tabs — segmented control with a sliding active indicator */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="relative flex flex-wrap gap-2" role="tablist" aria-label="Filter by region">
-          {indicator && (
-            <span
-              className="absolute inset-y-0 z-0 rounded-full bg-[#0B0B0C] shadow-[0_4px_16px_-6px_rgba(11,11,12,0.5)] transition-all duration-300 ease-out"
-              style={{ left: indicator.left, width: indicator.width }}
-              aria-hidden="true"
-            />
-          )}
-          {regionTabs.map((t) => (
-            <button
-              key={t.value}
-              ref={(el) => {
-                if (el) tabRefs.current.set(t.value, el);
-              }}
-              type="button"
-              role="tab"
-              aria-selected={region === t.value}
-              onClick={() => onRegion(t.value)}
-              className={cn(
-                "relative z-10 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                region === t.value ? "text-white" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-              )}
-            >
-              {t.label}
-              <span className={cn("ml-1.5 text-xs", region === t.value ? "text-white/70" : "text-slate-600")}>
-                {t.count}
-              </span>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-b-2 border-ink pb-6">
+        <div role="group" aria-label="Filter by region" className="flex flex-wrap gap-2.5">
+          {regions.map((r) => (
+            <button key={r.value} type="button" aria-pressed={region === r.value} onClick={() => change(r.value, topic)} className={cn(choice, region === r.value ? choiceOn : choiceOff)}>
+              {r.label}
             </button>
           ))}
         </div>
-        {lastRefreshed && (
-          <span className="flex items-center gap-1.5 text-xs font-medium text-slate-600">
-            <RefreshCw className="h-3 w-3" />
-            Feed refreshed {lastRefreshed}
-          </span>
-        )}
+        <label className="w-full sm:w-64">
+          <span className="sr-only">Filter by topic</span>
+          <select value={topic} onChange={(e) => change(region, e.target.value)} className={field}>
+            <option value="all">All topics</option>
+            {newsTopics.map((t) => (
+              <option key={t.value} value={t.value}>{t.label}</option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      {/* Topic chips */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <ChipButton active={topic === "all"} onClick={() => onTopic("all")}>
-          All topics
-        </ChipButton>
-        {newsTopics.map((t) => (
-          <ChipButton key={t.value} active={topic === t.value} onClick={() => onTopic(t.value)}>
-            {t.label}
-          </ChipButton>
-        ))}
-      </div>
+      <h2 className="sr-only">Latest stories</h2>
+      <p className="sr-only" aria-live="polite">{filtered.length} stories</p>
 
-      {/* Results — keyed so filter changes crossfade in rather than snapping */}
-      {filtered.length > 0 ? (
-        <div key={`${region}-${topic}`} className="will-fade reveal">
-          {/* Top stories — auto-playing spotlight */}
-          <div className="mt-10">
-            <NewsSpotlight items={spotlightItems} />
-          </div>
-
-          {/* Live wall — the rest of the feed, streaming continuously */}
-          {wallItems.length > 0 && (
-            <div className="mt-14 sm:mt-16">
-              <div className="mb-6 flex items-center gap-3">
-                <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[#0B0B0C]">
-                  More from the feed
-                </h3>
-                <span className="h-px flex-1 bg-slate-200" />
-                <span className="text-xs text-slate-600">{wallItems.length} stories</span>
-              </div>
-              <NewsWall items={wallItems} />
-            </div>
-          )}
+      {visible.length === 0 ? (
+        <div className="py-16">
+          <p className="text-[1.375rem] font-semibold tracking-[-0.02em]">No stories match</p>
+          <p className="mt-2 text-ink-body">Try another region or topic.</p>
+          <button type="button" onClick={() => change("all", "all")} className={buttonStyles({ variant: "text", className: "mt-3" })}>Show everything</button>
         </div>
       ) : (
-        <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <Newspaper className="h-8 w-8 text-slate-300" />
-          <p className="mt-3 text-sm font-semibold text-[#0B0B0C]">No news items match these filters</p>
-          <p className="mt-1 text-sm text-slate-600">Try a different region or topic.</p>
-        </div>
+        <ol>
+          {visible.map((item, i) => (
+            <li key={item.id} className="border-b border-brand-line">
+              <article className="grid gap-x-16 gap-y-3 py-8 lg:grid-cols-12">
+                <div className="text-[0.9375rem] leading-relaxed text-ink-muted lg:col-span-3">
+                  <p><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></p>
+                  <p className="font-semibold text-ink">{item.source}</p>
+                  <p>{newsRegionLabel(item.region)}</p>
+                </div>
+                <div className="lg:col-span-9">
+                  <h3 className={cn("font-semibold tracking-[-0.02em]", i === 0 ? "text-title" : "text-[1.5rem] leading-tight")}>
+                    <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">
+                      {item.title}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </h3>
+                  <p className="mt-3 max-w-[70ch] text-ink-body">{item.summary}</p>
+                  <p className="mt-3 text-[0.9375rem] text-ink-muted">{item.topics.map(newsTopicLabel).join(", ")}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {filtered.length > count && (
+        <button type="button" onClick={() => setCount((c) => c + PAGE_SIZE)} className={buttonStyles({ variant: "secondary", className: "mt-9" })}>
+          Show more stories
+        </button>
       )}
     </div>
   );

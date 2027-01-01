@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Newspaper, Info } from "lucide-react";
-import { Hero } from "@/components/sections/Hero";
-import { CTA } from "@/components/sections/CTA";
+import { ClosingCta, PageHero, container } from "@/components/site/blocks";
 import { NewsList } from "@/components/news/NewsList";
-import { NewsTicker } from "@/components/news/NewsTicker";
 import { UpcomingEvents } from "@/components/news/UpcomingEvents";
 import { getNewsItems } from "@/lib/news";
 import { getUpcomingEvents } from "@/config/events";
@@ -41,41 +38,25 @@ export default async function NewsPage() {
 
   return (
     <>
-      <Hero
-        badge={{ text: "News intelligence", icon: <Newspaper className="h-3.5 w-3.5 text-cyan-300" /> }}
-        headline="News intelligence for diagnostics, pathology, and governed"
-        highlight="clinical AI."
-        description="Curated market intelligence across New Zealand, Australia, and global healthcare — tracking digital pathology, diagnostics, clinical AI governance, and the areas that matter to Translyx, its partners, and its pipeline."
+      <PageHero
+        title="What’s moving in diagnostics and clinical AI."
+        lead={<p>Stories from New Zealand, Australia and beyond, chosen for people who work in pathology and healthcare.</p>}
       />
 
-      {/* Breaking-news style headline ticker */}
-      <NewsTicker items={items} />
-
-      <section className="bg-white py-16 sm:py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-[1180px]">
-            <NewsList items={items} />
-
-            {/* Disclaimer */}
-            <div className="mt-12 flex items-start gap-3 rounded-xl border border-slate-200/80 bg-[#F6F6F7] p-4">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-              <p className="text-xs leading-relaxed text-slate-600">
-                News summaries are AI-assisted and source-linked. They are provided for market awareness and do not
-                represent medical, regulatory, or investment advice. Always verify details with the original source.
-              </p>
-            </div>
-          </div>
-        </div>
+      <section aria-label="Stories" className={`${container} pb-20 lg:pb-28`}>
+        <NewsList items={items} />
+        <p className="mt-10 max-w-[75ch] text-[0.9375rem] text-ink-muted">
+          Summaries are written with help from AI and link to the original source. They are for general awareness, and are not
+          medical, regulatory or investment advice. Please check the original.
+        </p>
       </section>
 
-      {/* Upcoming sector events */}
       <UpcomingEvents events={events} />
 
-      <CTA
-        title="Bring your innovation to New Zealand and Oceania."
-        description="If you are a diagnostic, pathology, or clinical-AI innovator looking to reach the New Zealand and Oceania market, talk to Translyx about partnership and adoption pathways."
-        primaryCTA={{ label: "Contact us", href: "/contact" }}
-        secondaryCTA={{ label: "View partners", href: "/partners" }}
+      <ClosingCta
+        title="Bring your technology to New Zealand."
+        primary={{ label: "Become a partner", href: "/contact?topic=partner" }}
+        secondary={{ label: "How we work with partners", href: "/partners" }}
       />
     </>
   );

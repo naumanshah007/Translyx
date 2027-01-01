@@ -1,7 +1,8 @@
-import { pageMetadata } from "@/lib/metadata";
+import { ActionLink, CheckList, ClosingCta, PageHero, container, type Action } from "@/components/site/blocks";
+import { LiveIcon, type LiveIconName } from "@/components/ui/LiveIcon";
 import { industries } from "@/config/privexa";
-import { PxCta, PxHeading, PxSection } from "@/components/privexa/ui";
-import { PxFinalCta } from "@/components/privexa/FinalCta";
+import { pageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Solutions by Industry — Privexa & Translyx",
@@ -11,71 +12,72 @@ export const metadata = pageMetadata({
   keywords: ["healthcare AI privacy", "financial services AI governance", "public sector AI", "enterprise AI control"],
 });
 
-const detail: Record<string, { problems: string[]; fit: string; cta: { label: string; href: string } }> = {
+const detail: Record<string, { icon: LiveIconName; headline: string; fit: string; points: string[]; cta: Action }> = {
   healthcare: {
-    problems: ["Clinical notes and reports in AI workflows", "Medical images and pathology slides", "Transcribed consultations"],
-    fit: "Privexa protects text, documents, images and — under validation — whole-slide images, alongside Translyx's clinical and digital pathology work.",
-    cta: { label: "Discuss a WSI Evaluation", href: "/privexa/demo?interest=wsi" },
+    icon: "hospital",
+    headline: "Use AI on clinical work, with patient details protected.",
+    fit: "Privexa protects text, documents and images. Protection for pathology slides is under validation.",
+    points: ["Summarise notes and reports", "Share slides and images for research", "Work with recorded consultations"],
+    cta: { label: "Discuss a healthcare use", href: "/privexa/demo?interest=healthcare" },
   },
   "financial-services": {
-    problems: ["Customer and account information", "Transaction data and case files", "Regulated AI use and audit"],
-    fit: "Semantic placeholders keep roles and relationships intact, so analysts get useful AI output without disclosing identities or account details.",
-    cta: { label: "Request Enterprise Demo", href: "/privexa/demo?interest=enterprise" },
+    icon: "bank",
+    headline: "Get useful answers, with account details protected.",
+    fit: "Names and numbers become stand-ins, so analysts still get clear answers about who did what.",
+    points: ["Review applications and case files", "Work with transaction data", "Show what each AI request contained"],
+    cta: { label: "Request a demo", href: "/privexa/demo?interest=enterprise" },
   },
   government: {
-    problems: ["Sensitive organisational information", "Governed AI access for staff", "Data residency requirements"],
-    fit: "Organisation-owned policy, server-enforced model approval and private deployment options support governed adoption.",
-    cta: { label: "Request Enterprise Demo", href: "/privexa/demo?interest=enterprise" },
+    icon: "lock",
+    headline: "Give staff AI, and keep control of public information.",
+    fit: "You set the rules and approve the models. Private deployment can help meet data residency requirements.",
+    points: ["Handle sensitive information", "Control which staff can use which models", "Keep data where it has to stay"],
+    cta: { label: "Request a demo", href: "/privexa/demo?interest=enterprise" },
   },
   research: {
-    problems: ["Research documents and datasets", "Clinical research workflows", "Sharing with collaborators"],
-    fit: "Protected derivatives and audited egress let research teams use AI and share data with clear evidence of what left.",
-    cta: { label: "Request Enterprise Demo", href: "/privexa/demo?interest=documents" },
+    icon: "flask",
+    headline: "Share data with colleagues, not identities.",
+    fit: "Protected copies let teams use AI and work with others, with a clear record of what was shared.",
+    points: ["Analyse research documents", "Support clinical studies", "Prepare data for collaborators"],
+    cta: { label: "Request a demo", href: "/privexa/demo?interest=documents" },
   },
   enterprise: {
-    problems: ["Shadow AI usage", "Inconsistent provider policies", "No record of what was disclosed"],
-    fit: "One governed boundary for organisation-wide AI — Secure Chat, Documents and API — with model choice kept separate from privacy policy.",
-    cta: { label: "Request Trial Access", href: "/privexa/demo?interest=trial" },
+    icon: "people",
+    headline: "One controlled way for everyone to use AI.",
+    fit: "Chat, documents and your own software all go through the same rules, whichever AI model you choose.",
+    points: ["Bring hidden AI use into the open", "Apply one policy to every provider", "Keep a record of what was shared"],
+    cta: { label: "Ask about a trial", href: "/privexa/demo?interest=trial" },
   },
 };
 
 export default function SolutionsPage() {
   return (
-    <div className="bg-white">
-      <section className="pb-12 pt-16 sm:pt-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <PxHeading
-            as="h1"
-            eyebrow="Solutions"
-            title="Navigate by industry and problem."
-            body="Where Privexa and Translyx technology fit. These are target environments — not a list of existing customers."
-          />
-        </div>
-      </section>
+    <>
+      <PageHero
+        title="For work where privacy is not optional."
+        lead={<p>Find the sector closest to yours. These are the fields we build for, not a list of customers.</p>}
+        primary={{ label: "Request a demo", href: "/privexa/demo" }}
+      />
       {industries.map((ind, i) => {
-        const d = detail[ind.id];
+        const s = detail[ind.id];
         return (
-          <PxSection key={ind.id} id={ind.id} tone={i % 2 ? "dark" : "charcoal"} labelledBy={`${ind.id}-h`}>
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-              <div>
-                <PxHeading id={`${ind.id}-h`} title={ind.title} body={ind.body} />
-                <div className="mt-8">
-                  <PxCta href={d.cta.href}>{d.cta.label}</PxCta>
-                </div>
+          <section key={ind.id} id={ind.id} aria-labelledby={`${ind.id}-h`} className={cn("scroll-mt-20", i % 2 === 0 ? "bg-brand-soft" : "bg-white")}>
+            <div className={cn(container, "grid items-start gap-x-16 gap-y-8 py-14 lg:grid-cols-12 lg:py-20")}>
+              <div className="lg:col-span-7" data-live-group>
+                <LiveIcon name={s.icon} className="h-20 w-20" />
+                <p className="mt-6 text-[1.125rem] font-semibold text-brand">{ind.title}</p>
+                <h2 id={`${ind.id}-h`} className="mt-1 text-balance text-title font-semibold">{s.headline}</h2>
               </div>
-              <div>
-                <ul className="space-y-2">
-                  {d.problems.map((p) => (
-                    <li key={p} className="rounded-xl border border-black/10 px-5 py-4 text-sm text-slate-800">{p}</li>
-                  ))}
-                </ul>
-                <p className="mt-6 text-sm leading-relaxed text-slate-600">{d.fit}</p>
+              <div className="lg:col-span-5 lg:pt-4">
+                <p className="text-[1.125rem] leading-relaxed text-ink-body">{s.fit}</p>
+                <div className="my-7"><CheckList items={s.points} /></div>
+                <ActionLink action={s.cta} variant="text" />
               </div>
             </div>
-          </PxSection>
+          </section>
         );
       })}
-      <PxFinalCta />
-    </div>
+      <ClosingCta title="Don’t see your sector? Ask us." primary={{ label: "Contact us", href: "/contact" }} />
+    </>
   );
 }

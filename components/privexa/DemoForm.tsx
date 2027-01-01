@@ -2,9 +2,11 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
 import { demoInterests } from "@/config/privexa";
 import { siteConfig } from "@/config/site";
+import { LiveIcon } from "@/components/ui/LiveIcon";
+import { buttonStyles } from "@/components/ui/buttonStyles";
+import { choice, choiceOff, choiceOn, field, fieldLabel as label } from "@/components/ui/fieldStyles";
 import { cn } from "@/lib/utils";
 
 const interestFromParam: Record<string, string> = {
@@ -26,9 +28,6 @@ function InterestPrefill({ onInterest, onTrial }: { onInterest: (v: string) => v
   return null;
 }
 
-const field =
-  "w-full rounded-xl border border-black/12 bg-black/[0.03] px-4 py-3 text-sm text-[#0B0B0C] placeholder:text-slate-600 transition-colors hover:border-black/25 focus:border-[#A50E28]/70 focus:outline-none focus:ring-2 focus:ring-[#A50E28]/25";
-const label = "mb-2 block text-xs font-medium text-slate-700";
 
 export function DemoForm() {
   const [data, setData] = useState({
@@ -69,12 +68,11 @@ export function DemoForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-emerald-600/25 p-8 text-center sm:p-10" role="status">
-        <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-700" aria-hidden />
-        <h2 className="mt-5 text-xl font-semibold text-[#0B0B0C]">Request received</h2>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-slate-600">
-          A member of the Translyx team will reply by email, usually within two business days, to arrange a session around
-          your scenario.
+      <div className="py-10" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
+        <LiveIcon name="approve" className="h-20 w-20" />
+        <h2 className="mt-6 text-title font-semibold">We have your request</h2>
+        <p className="mt-4 max-w-[46ch] text-[1.125rem] text-ink-body">
+          Someone from Translyx will email you, usually within two business days, to arrange a session around your task.
         </p>
       </div>
     );
@@ -95,12 +93,7 @@ export function DemoForm() {
           {demoInterests.map((i) => (
             <label
               key={i}
-              className={cn(
-                "inline-flex min-h-[40px] cursor-pointer items-center rounded-full border px-4 text-xs font-semibold transition-colors focus-within:ring-2 focus-within:ring-[#A50E28]",
-                data.interest === i
-                  ? "border-[#A50E28]/60 bg-[#A50E28]/10 text-[#A50E28]"
-                  : "border-black/15 text-slate-600 hover:border-black/30 hover:text-slate-800"
-              )}
+              className={cn(choice, data.interest === i ? choiceOn : choiceOff)}
             >
               <input
                 type="radio"
@@ -139,20 +132,20 @@ export function DemoForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="d-msg" className={label}>
-            Message <span className="text-slate-600">(optional)</span>
+            Message <span className="font-normal text-ink-muted">(optional)</span>
           </label>
           <textarea id="d-msg" rows={4} className={cn(field, "resize-y")} value={data.message} onChange={set("message")} />
         </div>
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-slate-700">
+      <label className="flex items-start gap-3 text-ink">
         <input
           type="checkbox"
           checked={trial}
           onChange={(e) => setTrial(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-black/30 bg-transparent accent-[#A50E28]"
+          className="mt-0.5 h-4 w-4 rounded border-black/30 bg-transparent accent-brand"
         />
-        I&apos;m also interested in organisation trial access.
+        I’m also interested in a trial.
       </label>
 
       {/* Honeypot */}
@@ -162,19 +155,19 @@ export function DemoForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-amber-700" role="alert">
-          Something went wrong sending your request. Please try again, or email {siteConfig.company.email}.
+        <p className="rounded-lg bg-[#FDECEA] p-4 font-medium text-[#7A1710]" role="alert">
+          Your request was not sent. Please try again, or email {siteConfig.company.email}.
         </p>
       )}
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#A50E28] px-8 text-sm font-semibold text-white transition-colors hover:bg-[#860B20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A50E28] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-60 sm:w-auto"
+        className={buttonStyles({ size: "lg", className: "w-full disabled:opacity-60 sm:w-auto" })}
       >
-        {status === "sending" ? "Sending…" : "Request Demo"}
+        {status === "sending" ? "Sending…" : "Request a demo"}
       </button>
-      <p className="text-xs text-slate-600">We use these details only to respond to your request. See our <a href="/privacy" className="underline hover:text-slate-700">Privacy Policy</a>.</p>
+      <p className="text-[0.9375rem] text-ink-muted">We only use these details to reply to you. See our <a href="/privacy" className="underline hover:text-ink">privacy policy</a>.</p>
     </form>
   );
 }

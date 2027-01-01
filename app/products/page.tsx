@@ -1,82 +1,61 @@
-import type { Metadata } from "next";
-import { Handshake } from "lucide-react";
-
-import { Hero } from "@/components/sections/Hero";
-import { CTA } from "@/components/sections/CTA";
-import { EcosystemDiagram } from "@/components/sections/EcosystemDiagram";
-import { AdoptionPathway } from "@/components/sections/AdoptionPathway";
-import { ProductWorlds } from "@/components/sections/ProductWorlds";
+import { Adoption } from "@/components/site/Adoption";
+import { ClosingCta, JsonLd, PageHero, Section } from "@/components/site/blocks";
+import { PartnerCards } from "@/components/site/PartnerCards";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const pageDescription =
+const description =
   "Translyx partner products — Aiforia digital pathology AI (authorised partner solution) and Algoscope surgery-to-pathology workflow automation — represented and supported by Translyx in New Zealand and Oceania.";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Products — Aiforia & Algoscope Partner Solutions",
-  description: pageDescription,
-  keywords: [
-    "Translyx products",
-    "Aiforia digital pathology",
-    "Algoscope",
-    "surgery-to-pathology workflow automation",
-    "partner products New Zealand",
-    "clinical technology NZ",
-  ],
-  alternates: { canonical: "/products" },
-  openGraph: {
-    title: "Products — Aiforia & Algoscope Partner Solutions | Translyx",
-    description: pageDescription,
-    url: `${siteConfig.url}/products`,
-    siteName: siteConfig.name,
-    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630, alt: "Translyx Products" }],
-  },
-};
+  description,
+  path: "/products",
+  keywords: ["Translyx products", "Aiforia digital pathology", "Algoscope", "surgery-to-pathology workflow automation", "partner products New Zealand", "clinical technology NZ"],
+});
 
 export default function ProductsPage() {
-  const productsSchema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Translyx Products",
-    url: `${siteConfig.url}/products`,
-    description: pageDescription,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${siteConfig.url}/products` },
-      ],
-    },
-    isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productsSchema) }} />
-
-      <Hero
-        badge={{ text: "Partner products", icon: <Handshake className="h-3.5 w-3.5 text-cyan-300" /> }}
-        headline="Partner diagnostic and pathology solutions, under one"
-        highlight="accountable partner."
-        description="Aiforia digital pathology AI and Algoscope surgery-to-pathology workflow automation — represented, clinically positioned, and locally supported by Translyx across New Zealand and Oceania."
-        primaryCTA={{ label: "Request a walkthrough", href: "/contact" }}
-        secondaryCTA={{ label: "Discuss a product", href: "/contact" }}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Translyx Products",
+          url: `${siteConfig.url}/products`,
+          description,
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+              { "@type": "ListItem", position: 2, name: "Products", item: `${siteConfig.url}/products` },
+            ],
+          },
+          isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
+        }}
       />
-
-      <ProductWorlds />
-
-      <AdoptionPathway
-        eyebrow="How adoption works"
-        title="A guided path from first conversation to local adoption"
+      <PageHero
+        title="Proven technology, with a local team behind it."
+        lead={<p>We represent specialist pathology products in New Zealand and Oceania, and support the people who use them.</p>}
+        primary={{ label: "Arrange a walkthrough", href: "/contact?topic=walkthrough" }}
+        secondary={{ label: "See what we build", href: "/privexa" }}
       />
-
-      <EcosystemDiagram />
-
-      <CTA
-        title="Speak with Translyx about your clinical technology priorities."
-        description="Request a walkthrough to see Aiforia digital pathology AI, Algoscope workflow automation, and the broader Translyx pipeline in context."
-        primaryCTA={{ label: "Request walkthrough", href: "/contact" }}
-        secondaryCTA={{ label: "View pipeline", href: "/pipeline" }}
-      />
+      <section aria-label="Partner products" className="mx-auto max-w-site px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+        <PartnerCards as="h2" />
+      </section>
+      <Adoption />
+      <Section
+        id="ownership"
+        layout="split"
+        title="Who makes what"
+        lead={<p>Aiforia and Algoscope own and develop their products. Translyx does not.</p>}
+      >
+        <p className="max-w-[60ch] text-[1.375rem] leading-snug tracking-[-0.01em]">
+          Our job is to help you judge whether a product fits, check what it is approved for, and support your team once you
+          choose it. Always confirm regulatory status with the maker and the relevant authority.
+        </p>
+      </Section>
+      <ClosingCta title="See a product using your own workflow." primary={{ label: "Arrange a walkthrough", href: "/contact?topic=walkthrough" }} />
     </>
   );
 }

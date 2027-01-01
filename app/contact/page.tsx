@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/sections/ContactForm";
 
@@ -49,11 +50,29 @@ export default function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }} />
 
-      <section className="bg-[#F6F6F7] py-12 sm:py-16 lg:py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-[720px]">
-            <ContactForm />
-          </div>
+      <section className="mx-auto grid max-w-site gap-x-20 gap-y-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[5fr_7fr] lg:px-8 lg:py-[72px]">
+        <div>
+          <h1 className="text-hero font-semibold">Talk to us.</h1>
+          <p className="mt-5 max-w-[40ch] text-[1.1875rem] leading-normal text-ink-body">
+            Tell us what you are working on. Someone from Translyx will reply, usually within two business days.
+          </p>
+          <dl className="mt-10 space-y-5 border-t border-brand-line pt-7">
+            <div>
+              <dt className="text-ink-muted">Email</dt>
+              <dd className="font-semibold"><a href={`mailto:${siteConfig.company.email}`} className="text-brand underline underline-offset-4 hover:text-ink">{siteConfig.company.email}</a></dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">Where we are</dt>
+              <dd className="font-semibold">{siteConfig.company.location}</dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">Want to see Privexa?</dt>
+              <dd className="font-semibold"><Link href="/privexa/demo" className="text-brand underline underline-offset-4 hover:text-ink">Request a demo</Link></dd>
+            </div>
+          </dl>
+        </div>
+        <div className="rounded-[14px] bg-brand-soft p-5 sm:p-9">
+          <ContactForm />
         </div>
       </section>
     </>

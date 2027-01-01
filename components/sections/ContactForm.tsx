@@ -2,21 +2,22 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, Clock, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { ChipButton } from "@/components/ui/Chip";
+import { buttonStyles } from "@/components/ui/buttonStyles";
+import { choice, choiceOff, choiceOn, field, fieldLabel } from "@/components/ui/fieldStyles";
+import { LiveIcon } from "@/components/ui/LiveIcon";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+/** value goes into the email subject, label is what visitors see. */
 const inquiryTypes = [
-  "Discuss Privexa",
-  "CerviGrade / Clinical Evaluation",
-  "Discuss Aiforia",
-  "Discuss Algoscope",
-  "Discuss Pipeline",
-  "Partner with Translyx",
-  "Request Walkthrough",
-  "General inquiry",
+  { value: "Discuss Privexa", label: "Privexa" },
+  { value: "CerviGrade / Clinical Evaluation", label: "CerviGrade" },
+  { value: "Discuss Aiforia", label: "Aiforia" },
+  { value: "Discuss Algoscope", label: "Algoscope" },
+  { value: "Discuss Pipeline", label: "New diagnostics" },
+  { value: "Partner with Translyx", label: "Becoming a partner" },
+  { value: "Request Walkthrough", label: "A walkthrough" },
+  { value: "General inquiry", label: "Something else" },
 ];
 
 /** Maps ?topic= deep-links (from CTAs across the site) to a pre-selected inquiry type. */
@@ -39,9 +40,6 @@ function TopicPrefill({ onTopic }: { onTopic: (inquiry: string) => void }) {
   }, [topic, onTopic]);
   return null;
 }
-
-const inputClass =
-  "w-full rounded-xl border border-slate-200/80 bg-[#F6F6F7] px-4 py-3 text-sm text-[#0B0B0C] shadow-inner shadow-slate-900/[0.02] transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-cyan-400/12";
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -100,161 +98,79 @@ export function ContactForm() {
 
   if (submitStatus === "success") {
     return (
-      <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/40 p-8 text-center sm:p-10">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100">
-          <CheckCircle2 className="h-7 w-7 text-emerald-600" />
-        </span>
-        <h3 className="mt-5 font-display text-xl font-semibold text-[#0B0B0C]">Message sent</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Thank you for reaching out. Here&apos;s what happens next:
+      <div className="py-10" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
+        <LiveIcon name="approve" className="h-20 w-20" />
+        <h2 className="mt-6 text-title font-semibold">Message sent</h2>
+        <p className="mt-4 max-w-[46ch] text-[1.125rem] text-ink-body">
+          Someone from Translyx will read it and email you, usually within two business days.
         </p>
-        <ul className="mx-auto mt-5 max-w-sm space-y-2.5 text-left text-sm text-slate-600">
-          {[
-            "A member of the Translyx team reviews your message",
-            "We follow up by email within two business days",
-            "If relevant, we arrange a walkthrough tailored to your context",
-          ].map((step, i) => (
-            <li key={step} className="flex items-start gap-2.5">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-700">
-                {i + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ul>
-        <Button variant="secondary" className="mt-6" onClick={() => setSubmitStatus("idle")}>
+        <button type="button" className={buttonStyles({ variant: "secondary", className: "mt-7" })} onClick={() => setSubmitStatus("idle")}>
           Send another message
-        </Button>
+        </button>
       </div>
     );
   }
 
+  const set = (key: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFormData((prev) => ({ ...prev, [key]: e.target.value }));
+
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-6 shadow-[0_32px_90px_-48px_rgba(11,11,12,0.48)] sm:p-9">
-      <div className="pointer-events-none absolute inset-x-14 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
-      <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-cyan-200/25 blur-3xl" />
-      <div className="relative">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <Suspense fallback={null}>
         <TopicPrefill onTopic={handleTopic} />
       </Suspense>
 
-      <h2 className="font-display text-xl font-semibold text-[#0B0B0C]">Send a message</h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-        Fill out the form below and we&apos;ll get back to you as soon as possible.
-      </p>
-
-      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-        {/* Honeypot — hidden from users, catches bots. Not announced to AT. */}
-        <div aria-hidden="true" className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden">
-          <label htmlFor="company_website">Leave this field empty</label>
-          <input
-            type="text"
-            id="company_website"
-            name="company_website"
-            tabIndex={-1}
-            autoComplete="off"
-            value={formData.company_website}
-            onChange={(e) => setFormData({ ...formData, company_website: e.target.value })}
-          />
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-[#0B0B0C]">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#0B0B0C]">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className={inputClass}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="organization" className="mb-1.5 block text-sm font-semibold text-[#0B0B0C]">
-            Organization
-          </label>
-          <input
-            type="text"
-            id="organization"
-            value={formData.organization}
-            onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <p className="mb-2 text-sm font-semibold text-[#0B0B0C]">What would you like to discuss?</p>
-          <div className="flex flex-wrap gap-2">
-            {inquiryTypes.map((t) => (
-              <ChipButton
-                key={t}
-                active={formData.inquiryType === t}
-                onClick={() => setFormData({ ...formData, inquiryType: t })}
-              >
-                {t}
-              </ChipButton>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-[#0B0B0C]">
-            Message
-          </label>
-          <textarea
-            id="message"
-            required
-            rows={6}
-            value={formData.message}
-            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className={cn(inputClass, "resize-none")}
-          />
-        </div>
-
-        {submitStatus === "error" && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-            Something went wrong. Please try again later or contact us directly at{" "}
-            <a href={`mailto:${siteConfig.company.email}`} className="underline">
-              {siteConfig.company.email}
-            </a>
-            .
-          </div>
-        )}
-
-        <Button type="submit" variant="gradient" size="lg" className="w-full" isLoading={isSubmitting}>
-          Send Message
-        </Button>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-600">
-          <span className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" />
-            Response within two business days
-          </span>
-          <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Used only to respond to your inquiry
-          </span>
-        </div>
-      </form>
+      {/* Honeypot: hidden from people, catches bots. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden">
+        <label htmlFor="company_website">Leave this field empty</label>
+        <input type="text" id="company_website" name="company_website" tabIndex={-1} autoComplete="off" value={formData.company_website} onChange={set("company_website")} />
       </div>
-    </div>
+
+      <fieldset>
+        <legend className={fieldLabel}>What is it about?</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {inquiryTypes.map((t) => (
+            <label key={t.value} className={cn(choice, formData.inquiryType === t.value ? choiceOn : choiceOff)}>
+              <input type="radio" name="inquiryType" value={t.value} checked={formData.inquiryType === t.value} onChange={set("inquiryType")} className="sr-only" />
+              {t.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className={fieldLabel}>Name</label>
+          <input type="text" id="name" required autoComplete="name" value={formData.name} onChange={set("name")} className={field} />
+        </div>
+        <div>
+          <label htmlFor="email" className={fieldLabel}>Email</label>
+          <input type="email" id="email" required autoComplete="email" value={formData.email} onChange={set("email")} className={field} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="organization" className={fieldLabel}>Organisation <span className="font-normal text-ink-muted">(optional)</span></label>
+        <input type="text" id="organization" autoComplete="organization" value={formData.organization} onChange={set("organization")} className={field} />
+      </div>
+      <div>
+        <label htmlFor="message" className={fieldLabel}>Message</label>
+        <textarea id="message" required rows={6} value={formData.message} onChange={set("message")} className={cn(field, "resize-y")} />
+        <p className="mt-2 text-[0.9375rem] text-ink-muted">Please do not include patient details.</p>
+      </div>
+
+      {submitStatus === "error" && (
+        <p role="alert" className="rounded-lg bg-[#FDECEA] p-4 font-medium text-[#7A1710]">
+          Your message was not sent. Please try again, or email{" "}
+          <a href={`mailto:${siteConfig.company.email}`} className="underline">{siteConfig.company.email}</a>.
+        </p>
+      )}
+
+      <button type="submit" disabled={isSubmitting} className={buttonStyles({ size: "lg", className: "w-full disabled:opacity-60 sm:w-auto" })}>
+        {isSubmitting ? "Sending…" : "Send message"}
+      </button>
+      <p className="text-[0.9375rem] text-ink-muted">
+        We only use these details to reply to you. See our <a href="/privacy" className="underline hover:text-ink">privacy policy</a>.
+      </p>
+    </form>
   );
 }

@@ -1,126 +1,43 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { siteConfig } from "@/config/site";
-import { FlaskConical, Microscope, ArrowRight } from "lucide-react";
+import { ClosingCta, IconGrid, PageHero, Section } from "@/components/site/blocks";
 import { pipelineCategories } from "@/config/pipeline";
-import { Hero } from "@/components/sections/Hero";
-import { PipelineHeroVisual } from "@/components/sections/PageHeroVisuals";
-import { CTA } from "@/components/sections/CTA";
-import { PipelineObservatory } from "@/components/sections/PipelineObservatory";
-import { PipelineCategoryCard } from "@/components/ui/PipelineCategoryCard";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Reveal } from "@/components/ui/Reveal";
+import { pipelineCapabilities } from "@/config/pipelineCapabilities";
+import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const pipelineDescription = `The ${siteConfig.companyName} pipeline — diagnostic innovation opportunities across AMR, sepsis, POCT, oncology, endocrine, cardiac, and precision medicine for New Zealand healthcare.`;
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Diagnostic Innovation — Translyx Pipeline",
-  description: pipelineDescription,
-  keywords: [
-    "Translyx pipeline",
-    "clinical AI capabilities",
-    "diagnostic innovation New Zealand",
-    "governed clinical AI",
-    "diagnostic technology pipeline",
-    "New Zealand healthcare",
-  ],
-  alternates: {
-    canonical: "/pipeline",
-  },
-  openGraph: {
-    title: "Diagnostic Innovation — Translyx Pipeline | Translyx",
-    description: pipelineDescription,
-    url: `${siteConfig.url}/pipeline`,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.seo.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Translyx Pipeline",
-      },
-    ],
-  },
-};
+  description: `The ${siteConfig.companyName} pipeline — diagnostic innovation opportunities across AMR, sepsis, POCT, oncology, endocrine, cardiac, and precision medicine for New Zealand healthcare.`,
+  path: "/pipeline",
+  keywords: ["Translyx pipeline", "clinical AI capabilities", "diagnostic innovation New Zealand", "governed clinical AI", "diagnostic technology pipeline", "New Zealand healthcare"],
+});
 
 export default function PipelinePage() {
+  const trace = pipelineCapabilities[0];
   return (
     <>
-      <Hero
-        badge={{ text: "Diagnostic innovation", icon: <FlaskConical className="h-3.5 w-3.5 text-cyan-300" /> }}
-        headline="Emerging diagnostics and translational technology for"
-        highlight="real clinical settings."
-        description="Diagnostic innovation across AMR, sepsis, point-of-care testing, oncology, endocrine, cardiac and precision medicine — plus clinical workflow research capabilities under evaluation. For enterprise AI privacy, see Privexa."
-        primaryCTA={{ label: "Discuss the pipeline", href: "/contact?topic=pipeline" }}
-        secondaryCTA={{ label: "Explore Privexa", href: "/privexa" }}
-        visual={<PipelineHeroVisual />}
+      <PageHero
+        title="The next tests New Zealand needs."
+        lead={<p>We look for diagnostic technology that has proved itself overseas, and work to bring it into local clinics and laboratories.</p>}
+        primary={{ label: "Discuss an area", href: "/contact?topic=pipeline" }}
+        note={<p>These are areas we are working on. They are not products you can buy from us today.</p>}
       />
 
-      <PipelineObservatory />
+      <Section id="diagnostic-innovation" title="Six areas we are working on" tone="soft">
+        <IconGrid items={pipelineCategories.map((c) => ({ icon: c.icon, title: c.title, body: c.excerpt, href: `/pipeline/${c.slug}` }))} />
+      </Section>
 
-      {/* Diagnostic innovation */}
-      <section id="diagnostic-innovation" className="relative overflow-hidden bg-[#F6F6F7] py-20 sm:py-28 border-t border-slate-200/60 scroll-mt-24">
-        <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-violet-300/10 blur-3xl" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-[1180px]">
-            <SectionHeader
-              eyebrow="Diagnostic innovation"
-              title="Diagnostic technology opportunities for New Zealand healthcare"
-              description="Globally validated diagnostic and clinical technology areas Translyx is working to bring to New Zealand — across antimicrobial resistance, sepsis, point-of-care testing, oncology, endocrine, cardiac, and precision medicine."
-              maxWidth="max-w-3xl"
-              className="mb-10"
-            />
+      <Section id="research" layout="split" title="In our own research" lead={<p>Early tools we are evaluating, with their limits stated from the start.</p>}>
+        <IconGrid
+          columns={2}
+          items={[{ icon: "pathway", title: trace.title, body: "Helps clinical study teams build and review comparison groups, with a person signing off each key step.", meta: "Under evaluation", href: trace.href }]}
+        />
+      </Section>
 
-            {/* Aiforia digital pathology context */}
-            <div className="relative mb-12 overflow-hidden rounded-[1.75rem] border border-violet-200/70 bg-white p-6 shadow-[0_24px_70px_-38px_rgba(100,116,139,0.4)] sm:p-8">
-              <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-violet-200/35 blur-3xl" />
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 ring-1 ring-violet-200">
-                    <Microscope className="h-5 w-5 text-violet-600" />
-                  </div>
-                  <div>
-                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-600">
-                      Authorised partner solution
-                    </p>
-                    <h3 className="font-display text-lg font-semibold text-[#0B0B0C]">Aiforia Digital Pathology AI</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                      Translyx is an authorised non-exclusive business partner of Aiforia Technologies Plc in New Zealand,
-                      representing Aiforia Clinical Suites and Aiforia Create Platform. Aiforia strengthens the oncology
-                      biomarkers, digital pathology, and precision medicine areas of this pipeline.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href="/products/aiforia"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-violet-200 bg-white px-4 py-2.5 text-sm font-semibold text-violet-600 transition-colors hover:bg-violet-50"
-                >
-                  Explore Aiforia <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Category Grid */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-              {pipelineCategories.map((category) => (
-                <PipelineCategoryCard
-                  key={category.slug}
-                  slug={category.slug}
-                  title={category.title}
-                  excerpt={category.excerpt}
-                  image={category.images[0]}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CTA
-        title="Discuss the Translyx pipeline for your organisation."
-        description="Contact Translyx to discuss how pipeline capabilities and diagnostic innovation fit your healthcare or research priorities."
-        primaryCTA={{ label: "Contact us", href: "/contact?topic=pipeline" }}
-        secondaryCTA={{ label: "See partner products", href: "/products" }}
+      <ClosingCta
+        title="Have a technology that belongs here?"
+        body="If you make diagnostics and want to reach New Zealand and Oceania, we would like to hear from you."
+        primary={{ label: "Become a partner", href: "/contact?topic=partner" }}
+        secondary={{ label: "How we work with partners", href: "/partners" }}
       />
     </>
   );

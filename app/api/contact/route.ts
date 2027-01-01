@@ -90,7 +90,7 @@ Reply directly to this email to respond to ${name} (${email}).
       text: emailBody,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #1E40AF;">New Contact Form Submission</h2>
+          <h2 style="color: #2448B4;">New Contact Form Submission</h2>
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p><strong>Name:</strong> ${escapeHtml(name)}</p>
             <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
@@ -100,7 +100,7 @@ Reply directly to this email to respond to ${name} (${email}).
             ${country ? `<p><strong>Country/region:</strong> ${escapeHtml(country)}</p>` : ""}
           </div>
           <div style="margin: 20px 0;">
-            <h3 style="color: #1E40AF;">Message:</h3>
+            <h3 style="color: #2448B4;">Message:</h3>
             <p style="white-space: pre-wrap; background-color: #f9f9f9; padding: 15px; border-radius: 4px;">${escapeHtml(message || "(none)")}</p>
           </div>
           <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">

@@ -1,427 +1,145 @@
-import type { Metadata } from "next";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Prose } from "@/components/ui/Prose";
-import { siteConfig } from "@/config/site";
-import { Shield, Users, MapPin, Calendar, ArrowRight, Building2, Handshake, Stethoscope, Microscope, Lock, ShieldCheck, GraduationCap } from "lucide-react";
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { Provenance } from "@/components/sections/Provenance";
-import { OceaniaMap } from "@/components/sections/OceaniaMap";
-import { Hero } from "@/components/sections/Hero";
-import { CompanyHeroVisual } from "@/components/sections/PageHeroVisuals";
-import Link from "next/link";
 
-const aboutDescription = `Learn about ${siteConfig.companyName} — the Auckland-founded technology company behind Privexa, privacy-first enterprise AI, alongside digital pathology and diagnostic innovation.`;
+import { ClosingCta, IconGrid, JsonLd, PageHero, RuleList, Section, container } from "@/components/site/blocks";
+import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+const description = `Learn about ${siteConfig.companyName} — the Auckland-founded technology company behind Privexa, privacy-first enterprise AI, alongside digital pathology and diagnostic innovation.`;
+
+export const metadata = pageMetadata({
   title: "About Translyx — Technology for Trusted AI and Diagnostics",
-  description: aboutDescription,
-  keywords: [
-    "about Translyx",
-    "Translyx Limited",
-    "Translyx Auckland",
-    "Dr Ehsan Ullah",
-    "New Zealand healthcare technology company",
-    "clinical technology NZ",
-    "Translyx founding",
-  ],
-  alternates: { canonical: "/company" },
-  openGraph: {
-    title: "About Translyx — Technology for Trusted AI and Diagnostics",
-    description: aboutDescription,
-    url: `${siteConfig.url}/company`,
-    siteName: siteConfig.name,
-    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630, alt: "About Translyx" }],
-  },
-};
+  description,
+  path: "/company",
+  keywords: ["about Translyx", "Translyx Limited", "Translyx Auckland", "Dr Ehsan Ullah", "New Zealand healthcare technology company", "clinical technology NZ", "Translyx founding"],
+});
 
-const leadershipPrimary = {
-  name: "Dr Ehsan Ullah",
-  title: "Founding Director",
-  avatar: "/images/leadership/ehsan-presenting.jpg",
-};
-
-const leadershipText = `Translyx Ltd was established in December 2025 by Dr Ehsan Ullah, an Auckland-based physician scientist and healthcare entrepreneur advancing clinical diagnostic solutions in New Zealand.
-
-Globally, the diagnostic market is undergoing rapid transformation driven by emerging trends in antimicrobial resistance (AMR), sepsis diagnostics, point-of-care testing, endocrinology, cardiac markers, artificial intelligence, and precision medicine. These advances are reshaping clinical decision-making and patient outcomes, creating a clear and urgent need for experienced leadership to bring advanced diagnostic technologies onshore to meet local healthcare demands.
-
-Dr Ullah brings an established professional profile at the intersection of clinical practice, laboratory medicine, and health technology innovation — including leadership roles across specialised diagnostics and digital health initiatives. His vision for Translyx is grounded in translating cutting-edge global diagnostic innovations into practical, high-impact solutions for the New Zealand healthcare system.
-
-The Translyx senior leadership team includes healthcare professionals with over 50 years of collective experience across the in vitro diagnostics (IVD) market, pathology services, and next-generation molecular diagnostic solutions. The team is committed to building strategic partnerships and expanding access to high-quality, clinically meaningful diagnostic tools.
-
-Translyx Ltd represents Dr Ullah's commitment to strengthening diagnostic capability in Aotearoa New Zealand — supporting clinicians, laboratories, and healthcare providers with advanced solutions that improve patient care and system resilience.`;
-
-const operationalTerritoryText = `Translyx operates primarily in New Zealand, with planned expansion into Australia and the broader Oceania region, including selected Pacific Island markets. The company works closely with local laboratories, hospitals, and healthcare providers to ensure diagnostic solutions are relevant, practical, and aligned with real clinical needs.
-
-Through regional partnerships and scalable distribution models, Translyx aims to strengthen diagnostic capability across Oceania while enabling efficient market access for international diagnostic innovators.`;
-
-const sectionAnchors = [
-  { id: "our-mission", label: "Our mission" },
-  { id: "single-platform", label: "Platform model" },
-  { id: "leadership", label: "Leadership" },
-  { id: "how-we-work", label: "How we work" },
-  { id: "operational-territory", label: "Territory" },
-  { id: "responsible-ai", label: "Responsible AI" },
-];
-
-const platformModel = [
-  {
-    icon: Building2,
-    name: "Translyx Limited",
-    role: "The company",
-    body: "The New Zealand technology company behind Privexa, CerviGrade, digital pathology partnerships and diagnostic innovation — one accountable brand.",
-  },
-  {
-    icon: Handshake,
-    name: "Partner products",
-    role: "Aiforia & Algoscope",
-    body: "Aiforia digital pathology AI and Algoscope surgery-to-pathology workflow automation — partner products Translyx brings to New Zealand, not Translyx-owned.",
-  },
-  {
-    icon: Lock,
-    name: "Privexa",
-    role: "A Translyx platform",
-    body: "Translyx's flagship enterprise AI privacy platform — the control boundary for the AI era. Privexa, formerly a separate venture, is now part of Translyx.",
-  },
-  {
-    icon: Stethoscope,
-    name: "CerviGrade",
-    role: "A Translyx clinical technology",
-    body: "Governed cervical screening decision support — guideline-aligned pathways, data validation, clinician review and decision traceability. Under clinical validation.",
-  },
-];
-
-/* Folded in from the former /services page */
-const howWeWorkText = `At Translyx Limited, we provide expert professional services and consultancy tailored to the healthcare and diagnostics sector. Drawing on our team's extensive expertise across biomedical sciences, digital pathology, artificial intelligence, molecular diagnostics, and translational innovation, we deliver strategic guidance on diagnostic implementation, technology adoption, assay development, targeted therapy development, and healthcare systems optimisation.
-
-We also support learning and development initiatives that advance translational innovation and inform precision medicine. Through this integrated approach, we partner with organisations, innovators, and health systems to refine product strategies and accelerate the impact of novel healthcare solutions and technologies in New Zealand and globally.`;
-
-export default function AboutPage() {
-  const aboutSchema = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: "About Translyx",
-    url: `${siteConfig.url}/company`,
-    description: aboutDescription,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-        { "@type": "ListItem", position: 2, name: "Company", item: `${siteConfig.url}/company` },
-      ],
-    },
-    mainEntity: {
-      "@type": "Organization",
-      name: siteConfig.companyName,
-      url: siteConfig.url,
-      foundingDate: "2025-12",
-      foundingLocation: { "@type": "Place", name: "Auckland, New Zealand" },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Auckland",
-        addressCountry: "NZ",
-      },
-      email: siteConfig.company.email,
-      knowsAbout: [
-        "clinical AI governance",
-        "synthetic control arms",
-        "evidence workflows",
-        "diagnostic technology",
-        "in vitro diagnostics",
-      ],
-      founder: {
-        "@type": "Person",
-        name: leadershipPrimary.name,
-        jobTitle: leadershipPrimary.title,
-      },
-    },
-  };
-
+export default function CompanyPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About Translyx",
+          url: `${siteConfig.url}/company`,
+          description,
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+              { "@type": "ListItem", position: 2, name: "Company", item: `${siteConfig.url}/company` },
+            ],
+          },
+          mainEntity: {
+            "@type": "Organization",
+            name: siteConfig.companyName,
+            url: siteConfig.url,
+            foundingDate: "2025-12",
+            foundingLocation: { "@type": "Place", name: "Auckland, New Zealand" },
+            address: { "@type": "PostalAddress", addressLocality: "Auckland", addressCountry: "NZ" },
+            email: siteConfig.company.email,
+            founder: { "@type": "Person", name: "Dr Ehsan Ullah", jobTitle: "Founding Director" },
+          },
+        }}
+      />
+      <PageHero
+        title="We help good technology earn trust in healthcare."
+        lead={<p>Translyx is a New Zealand company. We build software for sensitive work, and bring proven diagnostic technology to the people who need it here.</p>}
+        primary={{ label: "Talk to us", href: "/contact" }}
       />
 
-      <Hero
-        badge={{ text: "Company · Auckland, New Zealand", icon: <Building2 className="h-3.5 w-3.5 text-cyan-300" /> }}
-        headline="A technology company for trusted AI,"
-        highlight="diagnostics and clinical transformation."
-        description="Translyx is a New Zealand-founded technology company working across privacy-first enterprise AI, digital pathology, diagnostic innovation and healthcare technology — with Privexa as its flagship platform."
-        primaryCTA={{ label: "Talk with our team", href: "/contact" }}
-        secondaryCTA={{ label: "Explore partners", href: "/partners" }}
-        visual={<CompanyHeroVisual />}
-      />
-
-      {/* Credibility strip */}
-      <div className="bg-[#F6F6F7] border-b border-slate-200/60 py-5">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-content mx-auto flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600">
-            <span className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-slate-400" />
-              Founded December 2025
-            </span>
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-slate-400" />
-              Auckland, New Zealand
-            </span>
-            <span className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-slate-400" />
-              Translyx Limited
-            </span>
-            <span className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-slate-400" />
-              Registered in New Zealand
-            </span>
-            <span className="hidden h-4 w-px bg-slate-300 lg:block" />
-            {sectionAnchors.map(({ id, label }) => (
-              <Link key={id} href={`#${id}`} className="text-xs font-semibold text-slate-600 transition-colors hover:text-[#A50E28]">
-                {label}
-              </Link>
-            ))}
+      <section id="leadership" aria-labelledby="lead-h" className="scroll-mt-20">
+        <div className="grid bg-ink text-white lg:grid-cols-2">
+          <div className="relative min-h-[420px] lg:min-h-[620px]">
+            <Image
+              src="/images/leadership/ehsan-presenting.jpg"
+              alt="Dr Ehsan Ullah speaking at a conference podium"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_35%]"
+            />
           </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24">
-        <div className="max-w-content mx-auto space-y-20 sm:space-y-24">
-
-          {/* Mission */}
-          <section id="our-mission" className="scroll-mt-24">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <Shield className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0C]">Our mission</h2>
-            </div>
-            <Card className="p-5 sm:p-7 lg:p-10" cornerAccent>
-              <CardContent className="pt-0">
-                <Prose className="space-y-5 text-slate-700">
-                  <p>
-                    Translyx Limited brings advanced diagnostic and clinical products to the New Zealand healthcare sector — giving clinicians and health services access to technologies that improve diagnostic accuracy, clinical decision-making, and patient outcomes.
-                  </p>
-                  <p>
-                    The team combines deep expertise across diagnostics, laboratory medicine, clinical implementation, and healthcare supply. That experience informs how Translyx selects, evaluates, and introduces globally validated innovations — matching the right technology to the right clinical environment, across hospital, community, and research settings.
-                  </p>
-                  <p>
-                    Translyx approaches product introduction at the system level. Diagnostic capability is not an isolated procurement decision — it shapes how clinicians make decisions, how labs operate, and how patients experience care.
-                  </p>
-                </Prose>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* Single-platform model */}
-          <section id="single-platform" className="scroll-mt-24">
-            <div className="mb-6 flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <Handshake className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl font-bold text-[#0B0B0C] sm:text-3xl">One platform, one accountable brand</h2>
-            </div>
-            <p className="mb-7 max-w-3xl text-base leading-relaxed text-slate-600">
-              Translyx is the trusted bridge between global diagnostic innovation and local clinical adoption — a single
-              public platform spanning partner products, governed clinical AI workflow capabilities, and diagnostic
-              innovation, accountable for clinical implementation in New Zealand and Oceania.
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {platformModel.map(({ icon: Icon, name, role, body }) => (
-                <Card key={name} className="p-5 sm:p-6" hover={false}>
-                  <CardContent className="pt-0">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F6F6F7] ring-1 ring-slate-200/70">
-                      <Icon className="h-5 w-5 text-[#A50E28]" />
-                    </span>
-                    <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A50E28]">{role}</p>
-                    <h3 className="mt-1 font-display text-lg font-semibold text-[#0B0B0C]">{name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <p className="mt-5 text-xs leading-relaxed text-slate-600">
-              Aiforia and Algoscope are partner products Translyx brings to New Zealand — not owned or developed
-              by Translyx. Privexa and CerviGrade are built by Translyx; CerviGrade is under clinical validation. Privexa capability status is published on the Trust &amp; product status page; diagnostic pipeline capabilities are under evaluation or development.
-            </p>
-          </section>
-
-          {/* Leadership */}
-          <section id="leadership" className="scroll-mt-24">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <Users className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0C]">Leadership</h2>
-            </div>
-            <Card className="p-5 sm:p-7 lg:p-10">
-              <div className="flex flex-col sm:flex-row gap-7 sm:gap-10">
-                <div className="flex-shrink-0">
-                  <div className="aspect-square w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B0B0C]/10 to-[#E8607A]/10 flex items-center justify-center shadow-lg">
-                    <Image
-                      src="/images/leadership/ehsan-presenting.jpg"
-                      alt={leadershipPrimary.name}
-                      width={160}
-                      height={160}
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#0B0B0C] mb-0.5">{leadershipPrimary.name}</h3>
-                  <p className="text-[#A50E28] font-semibold text-base mb-5">{leadershipPrimary.title}</p>
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {[
-                      { icon: GraduationCap, label: "Physician scientist" },
-                      { icon: MapPin, label: "Auckland, New Zealand" },
-                      { icon: Calendar, label: "Founded December 2025" },
-                      { icon: Users, label: "50+ years collective team IVD experience" },
-                    ].map(({ icon: Icon, label }) => (
-                      <span
-                        key={label}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-[#F6F6F7] px-3 py-1.5 text-xs font-semibold text-slate-600"
-                      >
-                        <Icon className="h-3.5 w-3.5 text-[#A50E28]" />
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                  <Prose className="space-y-4 text-slate-700">
-                    {leadershipText.split("\n\n").map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                  </Prose>
-                </div>
-              </div>
-            </Card>
-          </section>
-
-          {/* How we work — folded in from the former /services page */}
-          <section id="how-we-work" className="scroll-mt-24">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <Handshake className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0C]">How we work</h2>
-            </div>
-            <Card className="p-5 sm:p-7 lg:p-10" cornerAccent>
-              <CardContent className="pt-0">
-                <Prose className="space-y-5 text-slate-700">
-                  {howWeWorkText.split("\n\n").map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                  <p>
-                    Please contact us at{" "}
-                    <a href={`mailto:${siteConfig.team.ehsan.email}`} className="font-semibold text-[#A50E28]">
-                      {siteConfig.team.ehsan.email}
-                    </a>{" "}
-                    or{" "}
-                    <a href={`mailto:${siteConfig.company.email}`} className="font-semibold text-[#A50E28]">
-                      {siteConfig.company.email}
-                    </a>{" "}
-                    for details.
-                  </p>
-                </Prose>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* Operational territory */}
-          <section id="operational-territory" className="scroll-mt-24">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <MapPin className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B0B0C]">Operational territory</h2>
-            </div>
-            <div className="mb-5">
-              <OceaniaMap />
-            </div>
-            <div className="grid sm:grid-cols-2 gap-5">
-              <Card className="p-5 sm:p-7">
-                <CardContent className="pt-0">
-                  <Prose className="text-slate-700">
-                    <p>{operationalTerritoryText}</p>
-                  </Prose>
-                </CardContent>
-              </Card>
-              <Card className="p-4 sm:p-5" hover={false}>
-                <CardContent className="pt-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600 mb-2">Partner model</p>
-                  <ul className="space-y-1">
-                    {["Local labs and hospitals", "Academic research centres", "Manufacturer partnerships"].map((r) => (
-                      <li key={r} className="text-sm font-semibold text-[#0B0B0C]">{r}</li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </section>
-
-          {/* Responsible AI */}
-          <section id="responsible-ai" className="scroll-mt-24">
-            <div className="mb-6 flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B0B0C]/6">
-                <ShieldCheck className="h-4 w-4 text-[#0B0B0C]" />
-              </div>
-              <h2 className="text-2xl font-bold text-[#0B0B0C] sm:text-3xl">Responsible AI &amp; clinical governance</h2>
-            </div>
-            <Card className="overflow-hidden p-0" hover={false}>
-              <div className="grid lg:grid-cols-[1.2fr_1fr]">
-                <div className="p-6 sm:p-8">
-                  <Prose className="space-y-4 text-slate-700">
-                    <p>
-                      As AI enters diagnostic and evidence workflows, Translyx delivers solutions that are governed,
-                      reviewable, and honest about their boundaries. Governance, traceability, visible limitations, and
-                      reviewer gates are structural features of the workflow — not disclaimers added after the fact.
-                    </p>
-                    <p>
-                      We make no implied regulatory endorsement, and we are explicit about what each solution does and does
-                      not do. Human oversight remains central: AI assists clinical judgement, it does not replace it.
-                    </p>
-                  </Prose>
-                </div>
-                <div className="relative overflow-hidden border-t border-slate-200/70 bg-deep p-6 sm:p-8 lg:border-l lg:border-t-0">
-                  <div className="pointer-events-none absolute inset-0 grid-overlay opacity-30" />
-                  <ul className="relative space-y-3">
-                    {[
-                      { icon: Users, label: "Reviewer gates & human oversight" },
-                      { icon: Shield, label: "Field-level data protection" },
-                      { icon: Microscope, label: "Visible limitations, declared" },
-                      { icon: ShieldCheck, label: "No implied regulatory endorsement" },
-                    ].map(({ icon: Icon, label }) => (
-                      <li key={label} className="flex items-start gap-3 text-sm text-slate-200">
-                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
-                        {label}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Card>
-          </section>
-
-          {/* CTA strip */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 rounded-2xl border border-[#0B0B0C]/15 bg-[#F6F6F7] p-6 sm:p-8">
-            <div>
-              <h3 className="text-lg font-semibold text-[#0B0B0C]">Work with Translyx</h3>
-              <p className="mt-1 text-sm text-slate-600">Speak with the team about diagnostic product evaluation, partner products, Privexa, or the broader Translyx pipeline.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Button asChild variant="primary" size="lg">
-                <Link href="/contact" className="flex items-center gap-2">
-                  Contact us
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="secondary" size="lg">
-                <Link href="/products">See products</Link>
-              </Button>
+          <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:py-20 lg:pl-20 lg:pr-[max(2rem,calc((100vw-1360px)/2+2rem))]">
+            <h2 id="lead-h" className="text-title font-semibold">Dr Ehsan Ullah</h2>
+            <p className="mt-1 text-[1.125rem] font-semibold text-leaf-bright">Founding Director</p>
+            <div className="mt-6 max-w-[56ch] space-y-4 text-[1.125rem] leading-relaxed text-brand-tint">
+              <p>
+                Ehsan is a physician scientist and healthcare entrepreneur in Auckland. He founded Translyx in December 2025 to
+                bring better diagnostic technology to New Zealand.
+              </p>
+              <p>
+                He has led work across clinical practice, laboratory medicine, specialised diagnostics and digital health. His aim
+                is simple: turn good global ideas into tools that work in local clinics and labs.
+              </p>
+              <p>
+                Our senior team brings more than 50 years of combined experience in diagnostics, pathology services and molecular
+                testing.
+              </p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <Provenance />
+      <Section id="what-we-do" title="What we do">
+        <IconGrid
+          items={[
+            { icon: "protect", title: "Build Privexa", body: "Lets organisations use AI while keeping private details protected.", href: "/privexa" },
+            { icon: "pathway", title: "Build CerviGrade", body: "Supports cervical screening decisions. Under clinical validation.", href: "/cervigrade" },
+            { icon: "link", title: "Bring in partners", body: "Aiforia and Algoscope, made by our partners and supported by us.", href: "/partners" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="how-we-work"
+        tone="soft"
+        layout="split"
+        title="How we work"
+        lead={<p>A new test or tool changes how clinicians decide, how labs run and how patients feel about their care. We plan for all three.</p>}
+      >
+        <RuleList
+          items={[
+            { title: "People decide", body: "AI can support clinical judgement. It does not replace it." },
+            { title: "Limits are stated", body: "We say what each product does, what it does not do, and how ready it is." },
+            { title: "No borrowed authority", body: "We never imply that a regulator has endorsed something when it has not." },
+            { title: "Help that lasts", body: "Advice on choosing, testing, setting up and improving diagnostic technology, with training for your team." },
+          ]}
+        />
+      </Section>
+
+      <Section
+        id="where"
+        layout="split"
+        title="Where we work"
+        lead={<p>We are based in Auckland and work mainly in New Zealand.</p>}
+      >
+        <RuleList
+          items={[
+            { title: "New Zealand", body: "Our home, working with laboratories, hospitals and research centres" },
+            { title: "Australia and the Pacific", body: "Planned expansion, including selected Pacific Island markets" },
+            { title: "International", body: "A focus for Privexa, including the Gulf region" },
+          ]}
+        />
+      </Section>
+
+      <section aria-label="Company details" className={cn(container, "pb-10")}>
+        <dl className="grid gap-x-10 gap-y-6 border-t-2 border-ink pt-7 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Company", "Translyx Limited, registered in New Zealand"],
+            ["Founded", "December 2025"],
+            ["Location", siteConfig.company.location],
+            ["Email", siteConfig.company.email],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-ink-muted">{k}</dt>
+              <dd className="mt-0.5 font-semibold">{k === "Email" ? <a href={`mailto:${v}`} className="text-brand underline underline-offset-4">{v}</a> : v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <ClosingCta title="Let’s talk about what you need." primary={{ label: "Contact us", href: "/contact" }} secondary={{ label: "Become a partner", href: "/contact?topic=partner" }} />
     </>
   );
 }

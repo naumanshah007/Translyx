@@ -63,8 +63,7 @@ export const siteConfig = {
       "diagnostic innovation New Zealand",
     ],
     author: "Translyx Limited",
-    // Use the dynamically-generated branded card from app/opengraph-image.tsx
-    // (served at /opengraph-image). Avoids a missing static /og-image.png.
-    ogImage: "/og-privexa.png",
+    // Static card, so previews are reliable on WhatsApp, LinkedIn and email.
+    ogImage: "/og-translyx.png",
   },
 };

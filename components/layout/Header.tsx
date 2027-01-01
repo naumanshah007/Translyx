@@ -1,60 +1,73 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { BrandLogo } from "@/components/ui/Brand";
-import { NavDropdown, statusDot } from "@/components/layout/NavDropdown";
-import { navigation } from "@/config/navigation";
+import { buttonStyles } from "@/components/ui/buttonStyles";
+import { NavDropdown } from "@/components/layout/NavDropdown";
+import { navigation, type NavItem } from "@/config/navigation";
 import { privexaLoginUrl } from "@/config/privexa";
 import { cn } from "@/lib/utils";
 
+const isActive = (item: NavItem, pathname: string) =>
+  item.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileExpandedItem, setMobileExpandedItem] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => setOpen(false), [pathname]);
 
+  // While the phone menu is open: lock the page behind it and let Escape close it.
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "border-b border-black/10 bg-white/90 shadow-[0_4px_30px_-16px_rgba(0,0,0,0.18)] backdrop-blur-xl"
-          : "border-b border-black/[0.06] bg-white/80 backdrop-blur-md"
-      )}
-    >
-      {/* Desktop */}
-      <div className="mx-auto hidden h-[68px] max-w-[1280px] items-center px-6 lg:flex xl:px-8">
-        <BrandLogo tone="light" markClassName="h-10" className="mr-5 flex-shrink-0 xl:mr-9" />
+    <header className="sticky top-0 z-50 w-full border-b border-brand-line bg-white">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand"
+      >
+        Skip to content
+      </a>
 
-        <nav className="flex flex-1 items-center gap-x-3 xl:gap-x-6" aria-label="Main navigation">
+      <div className="mx-auto flex min-h-[68px] max-w-site items-center justify-between gap-10 px-4 sm:px-6 lg:min-h-[76px] lg:px-8">
+        <BrandLogo markClassName="h-9 lg:h-[42px]" className="shrink-0" />
+
+        <nav className="hidden flex-1 items-center gap-8 lg:flex" aria-label="Main">
           {navigation.map((item) =>
-            item.subItems ? (
-              <NavDropdown key={item.href} item={item} />
+            item.groups ? (
+              <NavDropdown key={item.label} item={item} active={isActive(item, pathname)} />
             ) : (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.label}
+                href={item.href!}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={cn(
-                  "relative whitespace-nowrap text-[13px] font-medium transition-colors duration-150",
-                  "after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#A50E28] after:transition-transform after:duration-200 hover:after:scale-x-100",
-                  pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/")
-                    ? "text-[#0B0B0C] after:scale-x-100"
-                    : "text-slate-700 hover:text-[#0B0B0C]"
+                  "flex min-h-[76px] items-center text-base font-medium text-ink transition-colors hover:text-brand",
+                  isActive(item, pathname) && "shadow-[inset_0_-3px_0_#2448B4]"
                 )}
               >
                 {item.label}
@@ -63,103 +76,95 @@ export function Header() {
           )}
         </nav>
 
-        <div className="ml-4 flex shrink-0 items-center gap-4">
+        <div className="hidden shrink-0 items-center gap-7 lg:flex">
           {privexaLoginUrl && (
-            <a href={privexaLoginUrl} target="_blank" rel="noopener noreferrer" className="hidden whitespace-nowrap text-[13px] text-slate-600 hover:text-[#0B0B0C] xl:inline">
-              Open Privexa ↗
+            <a
+              href={privexaLoginUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] items-center text-base font-semibold text-brand hover:text-ink"
+            >
+              Sign in<span className="sr-only"> to Privexa (opens in a new tab)</span>
             </a>
           )}
-          <Link
-            href="/privexa/demo"
-            className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-full bg-[#A50E28] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#860B20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A50E28] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-          >
-            Request Demo
+          <Link href="/privexa/demo" className={buttonStyles()}>
+            Request a demo
           </Link>
         </div>
+
+        <button
+          ref={menuButton}
+          type="button"
+          className="min-h-[44px] rounded-lg border-[1.5px] border-brand-tint px-4 text-base font-semibold text-ink lg:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="phone-menu"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
 
-      {/* Mobile */}
-      <div className="lg:hidden">
-        <div className="flex h-16 items-center justify-between px-4 sm:px-6">
-          <BrandLogo tone="light" markClassName="h-9" />
-          <button
-            type="button"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-slate-800 transition-colors hover:bg-black/10"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="border-t border-black/10 bg-white backdrop-blur-xl">
-            <div className="max-h-[calc(100vh-4rem)] space-y-1 overflow-y-auto px-4 pb-6 pt-3">
-              {navigation.map((item) => {
-                const isActive = pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/");
-                const hasSubItems = item.subItems && item.subItems.length > 0;
-                const isExpanded = mobileExpandedItem === item.href;
-
-                return (
-                  <div key={item.href}>
-                    <div className="flex items-center">
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          "flex min-h-[44px] flex-1 items-center rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
-                          isActive ? "bg-black/[0.08] text-[#0B0B0C]" : "text-slate-800 hover:bg-black/[0.05]"
-                        )}
-                        onClick={() => !hasSubItems && setMobileMenuOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                      {hasSubItems && (
-                        <button
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-600 hover:text-[#0B0B0C]"
-                          onClick={() => setMobileExpandedItem(isExpanded ? null : item.href)}
-                          aria-label={isExpanded ? "Collapse" : "Expand"}
-                        >
-                          <ChevronDown className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
-                        </button>
-                      )}
-                    </div>
-
-                    {hasSubItems && isExpanded && (
-                      <div className="mb-2 ml-4 mt-1 space-y-1 border-l border-black/10 pl-3">
-                        {item.subItems!.map((sub) => (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            {...(sub.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-black/[0.05] hover:text-[#0B0B0C]"
-                          >
-                            {sub.status && (
-                              <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDot[sub.status])} />
-                            )}
-                            <span className="flex-1">{sub.label}</span>
-                          </Link>
+      <div
+        id="phone-menu"
+        hidden={!open}
+        className="h-[calc(100dvh-69px)] overflow-y-auto border-t border-brand-line bg-white px-4 pb-10 pt-2 sm:px-6 lg:hidden"
+      >
+        <nav aria-label="Main">
+          {navigation.map((item) =>
+            item.groups ? (
+              <details key={item.label} className="group border-b border-brand-line">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between text-[1.5rem] font-semibold tracking-[-0.02em] text-ink [&::-webkit-details-marker]:hidden">
+                  {item.label}
+                  <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="space-y-5 pb-6">
+                  {item.groups.map((group, i) => (
+                    <div key={group.title ?? i}>
+                      {group.title && <p className="mb-1 text-base font-medium text-ink-muted">{group.title}</p>}
+                      <ul>
+                        {group.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={() => setOpen(false)}
+                              className="flex min-h-[48px] items-center text-[1.125rem] font-medium text-ink"
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
                         ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-              {privexaLoginUrl && (
-                <a href={privexaLoginUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-slate-700">
-                  Open Privexa ↗
-                </a>
-              )}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ) : (
               <Link
-                href="/privexa/demo"
-                className="mt-3 flex min-h-[48px] items-center justify-center rounded-full bg-[#A50E28] text-sm font-semibold text-white"
+                key={item.label}
+                href={item.href!}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[64px] items-center border-b border-brand-line text-[1.5rem] font-semibold tracking-[-0.02em] text-ink"
               >
-                Request Demo
+                {item.label}
               </Link>
-            </div>
-          </div>
-        )}
+            )
+          )}
+        </nav>
+        <div className="mt-8 grid gap-3">
+          <Link href="/privexa/demo" onClick={() => setOpen(false)} className={buttonStyles({ size: "lg" })}>
+            Request a demo
+          </Link>
+          {privexaLoginUrl && (
+            <a
+              href={privexaLoginUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles({ variant: "secondary", size: "lg" })}
+            >
+              Sign in to Privexa<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
     </header>
   );
