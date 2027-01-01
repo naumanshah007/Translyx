@@ -27,7 +27,7 @@ export function buttonStyles({
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg text-center font-semibold leading-tight transition-colors",
+    "inline-flex items-center justify-center gap-2 rounded-lg text-center font-semibold leading-tight transition-colors sm:whitespace-nowrap",
     sizes[size],
     variants[variant],
     variant === "text" && "px-0",

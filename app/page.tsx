@@ -91,7 +91,7 @@ export default function HomePage() {
             We build Privexa, which protects private details before they reach an AI model, and CerviGrade, decision
             support for cervical screening. We also bring leading pathology technology to New Zealand.
           </p>
-          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href="/privexa/demo" className={buttonStyles({ size: "lg" })}>
               Request a demo
             </Link>
