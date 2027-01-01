@@ -138,12 +138,12 @@ export function DemoForm() {
         </div>
       </div>
 
-      <label className="flex items-start gap-3 text-ink">
+      <label className="flex min-h-[44px] items-center gap-3 text-ink">
         <input
           type="checkbox"
           checked={trial}
           onChange={(e) => setTrial(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-black/30 bg-transparent accent-brand"
+          className="h-6 w-6 shrink-0 rounded border-black/30 bg-transparent accent-brand"
         />
         I’m also interested in a trial.
       </label>

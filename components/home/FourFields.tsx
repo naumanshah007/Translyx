@@ -21,12 +21,12 @@ function PrivateAiArt() {
     ["14 March", "Date 1"],
   ];
   return (
-    <div ref={ref} className="live-icon grid h-full content-center gap-3 text-[1.1875rem] font-semibold leading-none">
+    <div ref={ref} className="live-icon grid h-full content-center gap-3 text-[1rem] sm:text-[1.1875rem] font-semibold leading-none">
       {rows.map(([from, to], i) => (
-        <div key={to} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+        <div key={to} className={cn("grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-3", i > 0 && "max-sm:hidden")}>
           <span className="whitespace-nowrap text-brand-tint">{from}</span>
           <span
-            className="li-pop w-[6.6em] rounded-md bg-white px-3 py-2.5 text-brand"
+            className="li-pop w-full rounded-md bg-white px-3 py-2.5 sm:w-[6.6em] text-brand"
             style={{ ["--d" as string]: `${0.25 + i * 0.25}s` }}
           >
             {to}
@@ -143,20 +143,20 @@ export function FourFields() {
             data-live-group
             className={f.tone}
           >
-            <Link href={f.href} className="group flex h-full flex-col focus-visible:outline-offset-[-6px]">
-              <div aria-hidden className={cn("h-[170px] sm:h-[220px]", !f.photo && "px-4 pt-7 sm:px-7 sm:pt-9")}>
+            <Link href={f.href} className="group grid h-full grid-cols-[7.75rem_1fr] focus-visible:outline-offset-[-6px] sm:flex sm:flex-col">
+              <div aria-hidden className={cn("sm:h-[220px]", f.photo ? "relative" : "flex items-center pl-4 sm:block sm:px-7 sm:pt-9")}>
                 {f.photo ? (
-                  <Image src={f.photo} alt="" width={900} height={340} priority sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover" />
+                  <Image src={f.photo} alt="" fill priority sizes="(min-width: 1280px) 36vw, (min-width: 640px) 60vw, 480px" className="object-cover" />
                 ) : (
-                  <div className="h-full max-w-[280px]">{f.art}</div>
+                  <div className="w-full max-sm:max-h-[120px] sm:h-full sm:max-w-[280px]">{f.art}</div>
                 )}
               </div>
-              <div className="flex flex-1 flex-col px-4 pb-8 pt-6 sm:px-7 sm:pb-9 sm:pt-7">
-                <h3 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] underline-offset-4 group-hover:underline">
+              <div className="flex flex-1 flex-col px-5 py-6 sm:px-7 sm:pb-9 sm:pt-7">
+                <h3 className="text-[1.5rem] font-semibold sm:text-[1.75rem] leading-tight tracking-[-0.025em] underline-offset-4 group-hover:underline">
                   {f.title}
                 </h3>
-                <p className={cn("mb-6 mt-2 max-w-[32ch] text-[1.0625rem] leading-snug", f.soft)}>{f.body}</p>
-                <p className={cn("mt-auto border-t pt-4 leading-snug", f.rule)}>
+                <p className={cn("mb-3 mt-1.5 max-w-[32ch] sm:mb-6 sm:mt-2 text-[1.0625rem] leading-snug", f.soft)}>{f.body}</p>
+                <p className={cn("mt-auto leading-snug sm:border-t sm:pt-4", f.rule)}>
                   <span className="font-semibold">{f.names}</span>
                   <span className={cn("mt-0.5 block text-[0.9375rem]", f.soft)}>{f.source}</span>
                 </p>

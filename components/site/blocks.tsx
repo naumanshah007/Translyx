@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { ProductPicture } from "@/components/site/ProductPicture";
 import { buttonStyles, type ButtonVariant } from "@/components/ui/buttonStyles";
 import { LiveIcon, type LiveIconName } from "@/components/ui/LiveIcon";
 import { cn } from "@/lib/utils";
@@ -74,8 +74,8 @@ export function PageHero({
         <div className="lg:col-span-4">
           <div className="text-[1.1875rem] leading-normal text-ink-body">{lead}</div>
           {(primary || secondary) && (
-            <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-              {primary && <ActionLink action={primary} size="lg" />}
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {primary && <ActionLink action={primary} size="lg" className="max-sm:grow" />}
               {secondary && <ActionLink action={secondary} variant="text" />}
             </div>
           )}
@@ -116,18 +116,10 @@ export function SplitStage({
   );
 }
 
-export function Preview({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
+export function Preview({ src, alt, priority }: { src: React.ComponentProps<typeof ProductPicture>["src"]; alt: string; priority?: boolean }) {
   return (
     <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-30px_rgba(15,31,77,0.55)]">
-      <Image
-        src={src}
-        alt={alt}
-        width={2160}
-        height={1290}
-        priority={priority}
-        sizes="(min-width: 1024px) 1200px, 760px"
-        className="h-auto w-full max-w-none max-sm:w-[720px]"
-      />
+      <ProductPicture src={src} alt={alt} priority={priority} sizes="(min-width: 1024px) 1200px, 100vw" />
     </div>
   );
 }
@@ -192,9 +184,9 @@ export function IconGrid({ items, columns = 3, as: Heading = "h3" }: { items: Ic
     <ul
       className={cn(
         "grid gap-x-10 gap-y-9 sm:grid-cols-2 sm:gap-y-12",
-        columns === 3 && "lg:grid-cols-3",
+        columns === 3 && "md:grid-cols-3",
         columns === 4 && "lg:grid-cols-4",
-        columns === 5 && "lg:grid-cols-5 lg:gap-x-7"
+        columns === 5 && "md:grid-cols-3 lg:grid-cols-5 lg:gap-x-7"
       )}
     >
       {items.map((item) => {
@@ -228,15 +220,18 @@ export function IconGrid({ items, columns = 3, as: Heading = "h3" }: { items: Ic
 export function Steps({ items, tone = "light" }: { items: { title: string; body: string; icon?: LiveIconName }[]; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <ol className={cn("grid gap-x-8 gap-y-10 sm:grid-cols-2", items.length === 3 ? "lg:grid-cols-3" : items.length === 4 || items.length === 8 ? "lg:grid-cols-4" : "lg:grid-cols-5")}>
+    <ol className={cn("grid gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-10", items.length === 3 ? "lg:grid-cols-3" : items.length === 4 || items.length === 8 ? "lg:grid-cols-4" : "lg:grid-cols-5")}>
       {items.map((s, i) => (
-        <li key={s.title} data-live-group className={cn("border-t-2 pt-5", dark ? "border-white" : "border-ink")}>
-          <div className="flex items-center justify-between">
+        <li key={s.title} data-live-group className={cn("border-t-2 pt-5 max-sm:grid max-sm:grid-cols-[2rem_1fr_auto] max-sm:gap-x-2", dark ? "border-white" : "border-ink")}>
+          {/* Phones: number, words and icon share one row */}
+          <div className="flex items-center justify-between max-sm:contents">
             <span className={cn("text-[1.75rem] font-semibold leading-none tracking-[-0.03em]", dark ? "text-leaf-bright" : "text-brand")}>{i + 1}</span>
-            {s.icon && !dark && <LiveIcon name={s.icon} className="h-12 w-12" />}
+            {s.icon && !dark && <LiveIcon name={s.icon} className="h-12 w-12 max-sm:order-3 max-sm:h-10 max-sm:w-10" />}
           </div>
-          <h3 className="mt-5 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em]">{s.title}</h3>
-          <p className={cn("mt-2", dark ? "text-brand-tint" : "text-ink-body")}>{s.body}</p>
+          <div className="max-sm:order-2">
+            <h3 className="text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] sm:mt-5">{s.title}</h3>
+            <p className={cn("mt-1.5 sm:mt-2", dark ? "text-brand-tint" : "text-ink-body")}>{s.body}</p>
+          </div>
         </li>
       ))}
     </ol>

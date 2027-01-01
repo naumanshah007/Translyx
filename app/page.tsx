@@ -5,6 +5,7 @@ import { BoundaryDemo } from "@/components/home/BoundaryDemo";
 import { FourFields } from "@/components/home/FourFields";
 import { ClosingCta, IconGrid, RuleList, Section, container } from "@/components/site/blocks";
 import { PartnerCards } from "@/components/site/PartnerCards";
+import { ProductPicture } from "@/components/site/ProductPicture";
 import { buttonStyles } from "@/components/ui/buttonStyles";
 import { LiveIcon } from "@/components/ui/LiveIcon";
 import { cervigradeDemoUrl } from "@/config/cervigrade";
@@ -62,8 +63,8 @@ export default function HomePage() {
             Translyx is a New Zealand company. We build our own software, bring in proven technology from partners, and
             help people put it to work safely.
           </p>
-          <div className="mt-6 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="/contact" className={buttonStyles({ size: "lg" })}>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/contact" className={buttonStyles({ size: "lg", className: "max-sm:grow" })}>
               Talk to us
             </Link>
             <Link href="/company" className={buttonStyles({ variant: "text" })}>
@@ -76,7 +77,7 @@ export default function HomePage() {
       <FourFields />
 
       {/* Who we are */}
-      <section aria-labelledby="company" className={cn(container, "grid items-center gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28")}>
+      <section aria-labelledby="company" className={cn(container, "grid items-center gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-28")}>
         <figure className="lg:col-span-5">
           <Image
             src="/images/leadership/ehsan-presenting.jpg"
@@ -84,7 +85,7 @@ export default function HomePage() {
             width={1200}
             height={1600}
             sizes="(min-width: 1024px) 520px, 100vw"
-            className="h-[340px] w-full rounded-[14px] object-cover object-[50%_38%] sm:h-[460px] lg:h-[600px]"
+            className="h-[340px] w-full rounded-[14px] object-cover object-[50%_26%] sm:h-[460px] lg:h-[600px]"
           />
           <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Dr Ehsan Ullah, Founding Director</figcaption>
         </figure>
@@ -162,14 +163,10 @@ export default function HomePage() {
           </div>
           <figure className="min-w-0 lg:order-1 lg:col-span-8">
             <div className="overflow-hidden rounded-[14px] border border-brand-tint">
-              {/* On phones the picture stays large and is cropped, so it remains readable */}
-              <Image
+              <ProductPicture
                 src="/images/previews/cervigrade-review.webp"
                 alt="Illustrated CerviGrade review screen showing a provisional recommendation, the steps behind it, and the clinician's decision buttons"
-                width={2160}
-                height={1290}
-                sizes="(min-width: 1024px) 840px, 720px"
-                className="h-auto w-full max-w-none max-sm:w-[680px]"
+                sizes="(min-width: 1024px) 840px, 100vw"
               />
             </div>
             <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Illustration with made-up data.</figcaption>

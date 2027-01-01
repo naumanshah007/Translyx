@@ -17,8 +17,12 @@ const links = [
 export function PrivexaSubnav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Privexa" className="border-b border-brand-line">
-      <ul className={cn(container, "no-scrollbar flex gap-7 overflow-x-auto")}>
+    <nav
+      aria-label="Privexa"
+      // On phones the right edge fades, so it is clear the row scrolls
+      className="relative border-b border-brand-line after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-14 after:bg-gradient-to-l after:from-white sm:after:hidden"
+    >
+      <ul className={cn(container, "no-scrollbar flex gap-7 overflow-x-auto max-sm:pr-14")}>
         {links.map((l) => {
           const active = pathname === l.href;
           return (

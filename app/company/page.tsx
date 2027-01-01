@@ -57,7 +57,7 @@ export default function CompanyPage() {
               alt="Dr Ehsan Ullah speaking at a conference podium"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_35%]"
+              className="object-cover object-[50%_26%] lg:object-[50%_35%]"
             />
           </div>
           <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:py-20 lg:pl-20 lg:pr-[max(2rem,calc((100vw-1360px)/2+2rem))]">

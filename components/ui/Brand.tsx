@@ -76,7 +76,7 @@ export function BrandLogo({
 
   if (href) {
     return (
-      <Link href={href} aria-label="Translyx — home" className={cn("inline-flex items-center", className)}>
+      <Link href={href} aria-label="Translyx — home" className={cn("inline-flex min-h-[44px] items-center", className)}>
         {img}
       </Link>
     );
