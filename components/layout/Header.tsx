@@ -20,6 +20,11 @@ export function Header() {
   const pathname = usePathname();
   const menuButton = useRef<HTMLButtonElement>(null);
 
+  // The header speaks for the company. Only Privexa pages ask for a Privexa demo.
+  const cta = pathname.startsWith("/privexa")
+    ? { label: "Request a demo", href: "/privexa/demo" }
+    : { label: "Talk to us", href: "/contact" };
+
   useEffect(() => setOpen(false), [pathname]);
 
   // While the phone menu is open: lock the page behind it and let Escape close it.
@@ -84,11 +89,11 @@ export function Header() {
               rel="noopener noreferrer"
               className="flex min-h-[44px] items-center text-base font-semibold text-brand hover:text-ink"
             >
-              Sign in<span className="sr-only"> to Privexa (opens in a new tab)</span>
+              Privexa sign in<span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <Link href="/privexa/demo" className={buttonStyles()}>
-            Request a demo
+          <Link href={cta.href} className={buttonStyles()}>
+            {cta.label}
           </Link>
         </div>
 
@@ -151,8 +156,8 @@ export function Header() {
           )}
         </nav>
         <div className="mt-8 grid gap-3">
-          <Link href="/privexa/demo" onClick={() => setOpen(false)} className={buttonStyles({ size: "lg" })}>
-            Request a demo
+          <Link href={cta.href} onClick={() => setOpen(false)} className={buttonStyles({ size: "lg" })}>
+            {cta.label}
           </Link>
           {privexaLoginUrl && (
             <a

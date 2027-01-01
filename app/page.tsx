@@ -2,10 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { BoundaryDemo } from "@/components/home/BoundaryDemo";
-import { ClosingCta, IconGrid, Section, container } from "@/components/site/blocks";
+import { FourFields } from "@/components/home/FourFields";
+import { ClosingCta, IconGrid, RuleList, Section, container } from "@/components/site/blocks";
 import { PartnerCards } from "@/components/site/PartnerCards";
 import { buttonStyles } from "@/components/ui/buttonStyles";
+import { LiveIcon } from "@/components/ui/LiveIcon";
 import { cervigradeDemoUrl } from "@/config/cervigrade";
+import { pipelineCategories } from "@/config/pipeline";
 import { portfolio } from "@/config/portfolio";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,61 +17,27 @@ import { cn } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "Translyx — Technology for Trusted AI, Diagnostics and Clinical Transformation",
   description:
-    "Translyx is a New Zealand-founded technology company. Translyx builds Privexa (privacy-first enterprise AI) and CerviGrade (governed cervical screening decision support), and works with partner technologies in digital pathology and diagnostic innovation.",
+    "Translyx is a New Zealand technology company working in private AI, clinical decision support, digital pathology and new diagnostics. We build Privexa and CerviGrade, and bring partner technology to New Zealand.",
   path: "/",
 });
 
-/** A product with its points on one side and a picture of it on the other. */
-function ProductFeature({
-  id,
-  name,
-  summary,
-  points,
-  image,
-  flip,
-  children,
-}: {
-  id: string;
-  name: string;
-  summary: string;
-  points: { lead: string; rest: string }[];
-  image: { src: string; alt: string };
-  flip?: boolean;
-  children: React.ReactNode;
-}) {
+/**
+ * The page introduces the company first, then follows the three ways it works:
+ * software we build, technology we bring, tests we are working towards.
+ */
+function ProductPoints({ items }: { items: { lead: string; rest: string }[] }) {
   return (
-    <section aria-labelledby={id} className={cn(container, "grid items-center gap-10 lg:grid-cols-12 lg:gap-16")}>
-      <div className={cn("lg:col-span-4", flip && "lg:order-2")}>
-        <h2 id={id} className="text-product font-semibold">
-          {name}
-        </h2>
-        <p className="mt-5 text-[1.25rem] leading-snug text-ink-body">{summary}</p>
-        <ul className="mt-7 space-y-3">
-          {points.map((p) => (
-            <li key={p.lead} className="border-t border-brand-line pt-3">
-              <strong className="font-semibold">{p.lead}</strong> {p.rest}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-x-7 gap-y-1">{children}</div>
-      </div>
-      <figure className={cn("min-w-0 lg:col-span-8", flip && "lg:order-1")}>
-        <div className="overflow-hidden rounded-[14px] border border-brand-tint">
-          {/* On phones the picture stays large and is cropped, so it remains readable */}
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={2160}
-            height={1290}
-            sizes="(min-width: 1024px) 840px, 720px"
-            className="h-auto w-full max-w-none max-sm:w-[680px]"
-          />
-        </div>
-        <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Illustration with made-up data.</figcaption>
-      </figure>
-    </section>
+    <ul className="space-y-3">
+      {items.map((p) => (
+        <li key={p.lead} className="border-t border-brand-line pt-3">
+          <strong className="font-semibold">{p.lead}</strong> {p.rest}
+        </li>
+      ))}
+    </ul>
   );
 }
+
+const productName = "text-[2.25rem] font-semibold leading-none tracking-[-0.03em] sm:text-[2.75rem]";
 
 export default function HomePage() {
   const schema = {
@@ -84,103 +53,185 @@ export default function HomePage() {
     <div className="bg-white text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className={cn(container, "grid items-end gap-x-16 gap-y-8 pb-12 pt-10 sm:pt-16 lg:grid-cols-12 lg:pb-16 lg:pt-[72px]")}>
-        <h1 className="text-balance text-display font-semibold lg:col-span-8">AI you can trust with sensitive work.</h1>
+      <section className={cn(container, "grid items-end gap-x-16 gap-y-7 pb-10 pt-9 sm:pt-12 lg:grid-cols-12 lg:pb-12 lg:pt-14")}>
+        <h1 className="text-balance text-hero font-semibold lg:col-span-8">
+          Technology for trusted AI, diagnostics and clinical transformation.
+        </h1>
         <div className="lg:col-span-4">
           <p className="text-[1.1875rem] leading-normal text-ink-body">
-            We build Privexa, which protects private details before they reach an AI model, and CerviGrade, decision
-            support for cervical screening. We also bring leading pathology technology to New Zealand.
+            Translyx is a New Zealand company. We build our own software, bring in proven technology from partners, and
+            help people put it to work safely.
           </p>
-          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="/privexa/demo" className={buttonStyles({ size: "lg" })}>
-              Request a demo
+          <div className="mt-6 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link href="/contact" className={buttonStyles({ size: "lg" })}>
+              Talk to us
             </Link>
-            <a href="#products" className={buttonStyles({ variant: "text" })}>
-              See what we build
-            </a>
+            <Link href="/company" className={buttonStyles({ variant: "text" })}>
+              About Translyx
+            </Link>
           </div>
         </div>
       </section>
 
-      <BoundaryDemo />
+      <FourFields />
 
-      <div id="products" className="scroll-mt-16 space-y-20 pt-20 lg:space-y-28 lg:pt-28">
-        <ProductFeature
-          id="privexa"
-          name="Privexa"
-          summary="Lets your people use AI without giving away more than the task needs."
-          points={[
-            { lead: "Works across", rest: "text, documents, images and audio." },
-            { lead: "You choose", rest: "which AI models are approved." },
-            { lead: "Every request is recorded,", rest: "so you can show exactly what left." },
-          ]}
-          image={{
-            src: "/images/previews/privexa-overview.webp",
-            alt: "Illustrated Privexa dashboard showing today's requests, the private details kept in, and items waiting for approval",
-          }}
-        >
-          <Link href="/privexa" className={buttonStyles({ variant: "text" })}>
-            Look inside Privexa
-          </Link>
-        </ProductFeature>
-
-        <ProductFeature
-          flip
-          id="cervigrade"
-          name="CerviGrade"
-          summary="Helps screening teams reach a clear recommendation, with a clinician making the decision."
-          points={[
-            { lead: "Checks the facts first", rest: "and says when something is missing." },
-            { lead: "Shows its reasoning,", rest: "step by step, against published guidance." },
-            { lead: "Under clinical validation.", rest: "The demo uses synthetic data." },
-          ]}
-          image={{
-            src: "/images/previews/cervigrade-review.webp",
-            alt: "Illustrated CerviGrade review screen showing a provisional recommendation, the steps behind it, and the clinician's decision buttons",
-          }}
-        >
-          <Link href="/cervigrade" className={buttonStyles({ variant: "text" })}>
-            How CerviGrade works
-          </Link>
-          <a href={cervigradeDemoUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "text" })}>
-            Open the demo<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </ProductFeature>
-      </div>
-
-      <div className="pt-16 lg:pt-24">
-        <Section id="sectors" tone="soft" title="Made for work where privacy is not optional">
-          <IconGrid
-            columns={5}
-            items={[
-              { icon: "hospital", title: "Healthcare", body: "Notes, reports, images and slides.", href: "/solutions#healthcare" },
-              { icon: "bank", title: "Finance", body: "Customer files and transactions.", href: "/solutions#financial-services" },
-              { icon: "lock", title: "Government", body: "Controlled access to AI for staff.", href: "/solutions#government" },
-              { icon: "flask", title: "Research", body: "Studies, datasets and sharing.", href: "/solutions#research" },
-              { icon: "people", title: "Any workplace", body: "One controlled way for everyone to use AI.", href: "/solutions#enterprise" },
-            ]}
+      {/* Who we are */}
+      <section aria-labelledby="company" className={cn(container, "grid items-center gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28")}>
+        <figure className="lg:col-span-5">
+          <Image
+            src="/images/leadership/ehsan-presenting.jpg"
+            alt="Dr Ehsan Ullah speaking at a pathology conference"
+            width={1200}
+            height={1600}
+            sizes="(min-width: 1024px) 520px, 100vw"
+            className="h-[340px] w-full rounded-[14px] object-cover object-[50%_38%] sm:h-[460px] lg:h-[600px]"
           />
-        </Section>
-      </div>
-
-      <section aria-labelledby="partners" className={cn(container, "pt-20 lg:pt-28")}>
-        <h2 id="partners" className="max-w-[18em] text-balance text-title font-semibold">
-          Pathology technology we bring to New Zealand
-        </h2>
-        <div className="mt-9"><PartnerCards /></div>
+          <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Dr Ehsan Ullah, Founding Director</figcaption>
+        </figure>
+        <div className="lg:col-span-7">
+          <h2 id="company" className="text-balance text-product font-semibold">
+            Founded in Auckland by a physician scientist.
+          </h2>
+          <p className="mt-6 max-w-[58ch] text-[1.1875rem] leading-relaxed text-ink-body">
+            Dr Ehsan Ullah started Translyx to turn good ideas from around the world into tools that work in local clinics
+            and laboratories. We do that in three ways.
+          </p>
+          <div className="mt-8">
+            <RuleList
+              items={[
+                { title: "We build", body: "Our own software, for work where privacy and clinical judgement matter most." },
+                { title: "We bring", body: "Technology made by partners, with local advice, setup and training." },
+                { title: "We work towards", body: "New diagnostic tests that New Zealand clinics and laboratories need." },
+              ]}
+            />
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="status" className={cn(container, "grid gap-x-16 gap-y-9 py-20 lg:grid-cols-12 lg:pb-16 lg:pt-28")}>
+      {/* We build */}
+      <section id="build" aria-labelledby="build-h" className="scroll-mt-20">
+        <div className={container}>
+          <h2 id="build-h" className="border-t-2 border-ink pt-8 text-title font-semibold">
+            The software we build
+          </h2>
+          <div className="grid gap-x-16 gap-y-7 pb-12 pt-10 lg:grid-cols-12 lg:pb-14 lg:pt-14">
+            <div className="lg:col-span-5">
+              <h3 className={productName}>Privexa</h3>
+              <p className="mt-4 max-w-[30ch] text-[1.25rem] leading-snug text-ink-body">
+                Lets your people use AI without giving away more than the task needs.
+              </p>
+              <Link href="/privexa" className={buttonStyles({ variant: "text", className: "mt-3" })}>
+                Look inside Privexa
+              </Link>
+            </div>
+            <div className="lg:col-span-7">
+              <ProductPoints
+                items={[
+                  { lead: "Works across", rest: "text, documents, images and audio." },
+                  { lead: "You choose", rest: "which AI models are approved." },
+                  { lead: "Every request is recorded,", rest: "so you can show exactly what left." },
+                ]}
+              />
+            </div>
+          </div>
+        </div>
+
+        <BoundaryDemo />
+
+        <div className={cn(container, "grid items-center gap-x-16 gap-y-10 py-20 lg:grid-cols-12 lg:py-28")}>
+          <div className="lg:order-2 lg:col-span-4">
+            <h3 className={productName}>CerviGrade</h3>
+            <p className="mb-7 mt-4 text-[1.25rem] leading-snug text-ink-body">
+              Helps screening teams reach a clear recommendation, with a clinician making the decision.
+            </p>
+            <ProductPoints
+              items={[
+                { lead: "Checks the facts first", rest: "and says when something is missing." },
+                { lead: "Shows its reasoning,", rest: "step by step, against published guidance." },
+                { lead: "Under clinical validation.", rest: "The demo uses synthetic data." },
+              ]}
+            />
+            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-1">
+              <Link href="/cervigrade" className={buttonStyles({ variant: "text" })}>
+                How CerviGrade works
+              </Link>
+              <a href={cervigradeDemoUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "text" })}>
+                Open the demo<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+          <figure className="min-w-0 lg:order-1 lg:col-span-8">
+            <div className="overflow-hidden rounded-[14px] border border-brand-tint">
+              {/* On phones the picture stays large and is cropped, so it remains readable */}
+              <Image
+                src="/images/previews/cervigrade-review.webp"
+                alt="Illustrated CerviGrade review screen showing a provisional recommendation, the steps behind it, and the clinician's decision buttons"
+                width={2160}
+                height={1290}
+                sizes="(min-width: 1024px) 840px, 720px"
+                className="h-auto w-full max-w-none max-sm:w-[680px]"
+              />
+            </div>
+            <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Illustration with made-up data.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* We bring */}
+      <section id="bring" aria-labelledby="bring-h" className={cn(container, "scroll-mt-20 pb-20 lg:pb-28")}>
+        <div className="grid gap-x-16 gap-y-4 border-t-2 border-ink pt-8 lg:grid-cols-12">
+          <h2 id="bring-h" className="text-balance text-title font-semibold lg:col-span-7">
+            The technology we bring to New Zealand
+          </h2>
+          <p className="text-[1.125rem] leading-relaxed text-ink-body lg:col-span-5 lg:pt-2">
+            Pathology tools made by our partners. We help laboratories choose them, test them, set them up and learn to use
+            them.
+          </p>
+        </div>
+        <div className="mt-10">
+          <PartnerCards />
+        </div>
+      </section>
+
+      {/* We work towards */}
+      <section id="next" aria-labelledby="next-h" className="scroll-mt-20 bg-leaf-soft py-16 lg:py-24">
+        <div className={container}>
+          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-12">
+            <h2 id="next-h" className="text-balance text-title font-semibold lg:col-span-7">
+              The tests we are working towards
+            </h2>
+            <p className="text-[1.125rem] leading-relaxed text-ink-body lg:col-span-5 lg:pt-2">
+              Six areas where better testing could help patients here. These are not products you can buy from us yet.{" "}
+              <Link href="/pipeline" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
+                See all our research
+              </Link>
+            </p>
+          </div>
+          <ul className="mt-11 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:mt-14 xl:grid-cols-6">
+            {pipelineCategories.map((c) => (
+              <li key={c.slug} data-live-group>
+                <Link href={`/pipeline/${c.slug}`} className="group block rounded-lg">
+                  <LiveIcon name={c.icon} className="h-16 w-16 lg:h-20 lg:w-20" />
+                  <h3 className="mt-5 max-w-[10em] text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] group-hover:text-brand group-hover:underline">
+                    {c.title}
+                  </h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="status" className={cn(container, "grid gap-x-16 gap-y-9 py-20 lg:grid-cols-12 lg:py-28")}>
         <div className="lg:col-span-4">
           <h2 id="status" className="text-title font-semibold">
             Where each product stands today
           </h2>
           <p className="mt-5 text-ink-body">
-            We publish this openly, so you know what is ready and what is still being tested. See{" "}
+            We publish this openly, so you know what is ready and what is still being tested.{" "}
             <Link href="/trust" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
-              every Privexa feature
+              See every Privexa feature
             </Link>
-            .
           </p>
         </div>
         <div className="lg:col-span-8">
@@ -209,7 +260,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ClosingCta title="Bring one real task. We’ll show you what the AI would see." />
+      <Section id="sectors" tone="soft" title="Who it is for">
+        <IconGrid
+          columns={5}
+          items={[
+            { icon: "hospital", title: "Healthcare", body: "Notes, reports, images and slides.", href: "/solutions#healthcare" },
+            { icon: "bank", title: "Finance", body: "Customer files and transactions.", href: "/solutions#financial-services" },
+            { icon: "lock", title: "Government", body: "Controlled access to AI for staff.", href: "/solutions#government" },
+            { icon: "flask", title: "Research", body: "Studies, datasets and sharing.", href: "/solutions#research" },
+            { icon: "people", title: "Any workplace", body: "One controlled way for everyone to use AI.", href: "/solutions#enterprise" },
+          ]}
+        />
+      </Section>
+
+      <ClosingCta
+        title="Tell us what you are working on."
+        primary={{ label: "Talk to us", href: "/contact" }}
+        secondary={{ label: "Request a Privexa demo", href: "/privexa/demo" }}
+      />
     </div>
   );
 }

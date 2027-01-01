@@ -90,3 +90,15 @@
   .live-icon[data-live] .li-scan { animation: liScan 2.2s ease-in-out; }
   .live-icon[data-live] .li-blink { animation: liBlink 1.8s ease-in-out; }
 }
+
+/* ---------- Home: the four fields ----------
+   Colour runs to the window edges while the first and last panels keep their
+   text on the page margins. */
+@media (min-width: 1280px) {
+  .four-fields {
+    --edge: calc(max(2rem, (100vw - 1360px) / 2 + 2rem) - 1.75rem);
+    grid-template-columns: var(--edge) repeat(4, minmax(0, 1fr)) var(--edge);
+  }
+  .four-fields > li:first-child { grid-column: span 2; padding-left: var(--edge); }
+  .four-fields > li:last-child { grid-column: span 2; padding-right: var(--edge); }
+}

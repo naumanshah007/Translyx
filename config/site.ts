@@ -14,7 +14,7 @@ export const siteConfig = {
     "Translyx Limited is a New Zealand-founded technology company working across privacy-first enterprise AI, clinical decision support, digital pathology, diagnostic innovation and healthcare technology. Translyx builds Privexa, the control boundary for the AI era, and CerviGrade, governed cervical screening decision support.",
   tagline: "Technology for trusted AI, diagnostics and clinical transformation",
   description:
-    "Translyx builds Privexa, a privacy-preserving control boundary for enterprise AI, and brings digital pathology and diagnostic innovation — including partner technologies Aiforia and Algoscope — into real-world workflows.",
+    "Translyx is a New Zealand technology company. We build software for private AI and clinical decisions, bring partner technology for digital pathology to New Zealand, and work towards new diagnostic tests.",
 
   // Domain & URLs
   // www.translyx.co.nz is the canonical public origin. The legacy .co domain
@@ -43,9 +43,9 @@ export const siteConfig = {
   
   // SEO Defaults
   seo: {
-    defaultTitle: "Translyx | Privexa Enterprise AI Privacy, Digital Pathology & Diagnostic Innovation",
+    defaultTitle: "Translyx | Technology for Trusted AI, Diagnostics and Clinical Transformation",
     defaultDescription:
-      "Translyx is a New Zealand-founded technology company. Privexa, a Translyx platform, is the control boundary for the AI era — alongside digital pathology and diagnostic innovation.",
+      "Translyx is a New Zealand technology company working in private AI, clinical decision support, digital pathology and new diagnostics.",
     keywords: [
       "Translyx",
       "Privexa",

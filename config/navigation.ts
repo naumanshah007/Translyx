@@ -25,7 +25,7 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   {
-    label: "Products",
+    label: "What we do",
     match: ["/privexa", "/cervigrade", "/digital-pathology", "/products", "/pipeline", "/partners"],
     groups: [
       {
@@ -49,7 +49,7 @@ export const navigation: NavItem[] = [
         ],
       },
       {
-        title: "In research",
+        title: "We are working towards",
         links: [
           { label: "New diagnostics", href: "/pipeline", description: "Resistant infections, sepsis, cancer and more" },
           { label: "Trace", href: "/pipeline/trace", description: "Reviewed evidence for clinical studies, under evaluation" },

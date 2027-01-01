@@ -277,8 +277,9 @@ const icons = {
 
 export type LiveIconName = keyof typeof icons;
 
-export function LiveIcon({ name, className }: { name: LiveIconName; className?: string }) {
-  const ref = useRef<SVGSVGElement>(null);
+/** Plays the li-* movements inside an element once on view, and again on hover. */
+export function useLive<T extends Element>() {
+  const ref = useRef<T>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -307,6 +308,12 @@ export function LiveIcon({ name, className }: { name: LiveIconName; className?: 
       group?.removeEventListener("pointerenter", onEnter);
     };
   }, []);
+
+  return ref;
+}
+
+export function LiveIcon({ name, className }: { name: LiveIconName; className?: string }) {
+  const ref = useLive<SVGSVGElement>();
 
   return (
     <svg

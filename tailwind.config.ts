@@ -27,6 +27,7 @@ const config: Config = {
         },
         leaf: {
           DEFAULT: "#489C00",
+          soft: "#E6F3D8",
           bright: "#8BD34A",
         },
         caution: {

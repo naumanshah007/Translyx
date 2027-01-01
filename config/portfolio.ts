@@ -21,4 +21,5 @@ export const portfolio: PortfolioItem[] = [
   // TODO: confirm with Algoscope. Their page says representation is being
   // finalised, while config/products.ts lists the product as "available".
   { name: "Algoscope", href: "/products/algoscope", maker: "Partner", status: "Partnership being finalised" },
+  { name: "Trace", href: "/pipeline/trace", maker: "Translyx", status: "Under evaluation, not launched" },
 ];

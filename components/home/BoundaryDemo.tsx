@@ -58,9 +58,9 @@ export function BoundaryDemo() {
 
   return (
     <section aria-labelledby="boundary-heading">
-      <h2 id="boundary-heading" className="sr-only">
+      <h4 id="boundary-heading" className="sr-only">
         See what an AI model receives
-      </h2>
+      </h4>
 
       {/* Phones show one side at a time */}
       <div
@@ -79,7 +79,7 @@ export function BoundaryDemo() {
             view !== "team" && "hidden"
           )}
         >
-          <h3 className="text-[1.125rem] font-semibold tracking-normal">What your team writes</h3>
+          <p className="text-[1.125rem] font-semibold">What your team writes</p>
           <p className={messageText}>
             {message.map((s, i) =>
               typeof s === "string" ? (
@@ -99,7 +99,7 @@ export function BoundaryDemo() {
             view !== "ai" && "hidden"
           )}
         >
-          <h3 className="text-[1.125rem] font-semibold tracking-normal">What the AI model receives</h3>
+          <p className="text-[1.125rem] font-semibold">What the AI model receives</p>
           <p className={messageText} aria-live="polite">
             {message.map((s, i) =>
               typeof s === "string" ? (
