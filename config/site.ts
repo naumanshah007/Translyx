@@ -11,10 +11,10 @@ export const siteConfig = {
   companyName: "Translyx Limited",
   companyTagline: "Technology for trusted AI, diagnostics and clinical transformation",
   companyDescription:
-    "Translyx Limited is a New Zealand-based technology company working across privacy-first enterprise AI, clinical decision support, digital pathology, diagnostic innovation and healthcare technology. Translyx builds Privexa, the control boundary for the AI era, and CerviGrade, governed cervical screening decision support.",
+    "Translyx Limited is a New Zealand-based technology company bringing proven digital pathology and diagnostic technology to New Zealand. Translyx also builds Privexa, the control boundary for the AI era, and CerviGrade, governed cervical screening decision support.",
   tagline: "Technology for trusted AI, diagnostics and clinical transformation",
   description:
-    "Based in New Zealand, Translyx works in healthcare and private AI. We build software for private AI and clinical decisions, bring partner technology for digital pathology to New Zealand, and work towards new diagnostic tests.",
+    "Based in New Zealand, Translyx brings proven pathology technology from overseas to local hospitals and laboratories. We also build software for private AI and clinical decisions, and work towards new diagnostic tests.",
 
   // Domain & URLs
   // www.translyx.co.nz is the canonical public origin. The legacy .co domain
@@ -45,7 +45,7 @@ export const siteConfig = {
   seo: {
     defaultTitle: "Translyx | Technology for Trusted AI, Diagnostics and Clinical Transformation",
     defaultDescription:
-      "Based in New Zealand, Translyx works in private AI, clinical decision support, digital pathology and new diagnostics.",
+      "Based in New Zealand, Translyx brings proven pathology technology to local hospitals and laboratories, and builds software for private AI and clinical decisions.",
     keywords: [
       "Translyx",
       "Privexa",

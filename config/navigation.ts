@@ -29,16 +29,6 @@ export const navigation: NavItem[] = [
     match: ["/privexa", "/cervigrade", "/digital-pathology", "/products", "/pipeline", "/partners"],
     groups: [
       {
-        title: "We build",
-        links: [
-          { label: "Privexa", href: "/privexa", description: "Use AI without sharing private details" },
-          { label: "Privexa for pathology slides", href: "/privexa/wsi", description: "Under validation" },
-          { label: "Platform and API", href: "/privexa/platform", description: "Put Privexa inside your product" },
-          { label: "Deployment", href: "/privexa/deployment", description: "Hosted, private cloud or on-premises" },
-          { label: "CerviGrade", href: "/cervigrade", description: "Cervical screening support, under clinical validation" },
-        ],
-      },
-      {
         title: "We bring to New Zealand",
         links: [
           { label: "Digital pathology", href: "/digital-pathology", description: "How our pathology tools fit together" },
@@ -46,6 +36,16 @@ export const navigation: NavItem[] = [
           { label: "Algoscope", href: "/products/algoscope", description: "Sample tracking from surgery to lab" },
           { label: "All partner products", href: "/products" },
           { label: "Partners", href: "/partners", description: "Who we work with, and how to join" },
+        ],
+      },
+      {
+        title: "We build",
+        links: [
+          { label: "Privexa", href: "/privexa", description: "Use AI without sharing private details" },
+          { label: "Privexa for pathology slides", href: "/privexa/wsi", description: "Under validation" },
+          { label: "Platform and API", href: "/privexa/platform", description: "Put Privexa inside your product" },
+          { label: "Deployment", href: "/privexa/deployment", description: "Hosted, private cloud or on-premises" },
+          { label: "CerviGrade", href: "/cervigrade", description: "Cervical screening support, under clinical validation" },
         ],
       },
       {

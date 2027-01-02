@@ -18,13 +18,13 @@ import { cn } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "Translyx — Technology for Trusted AI, Diagnostics and Clinical Transformation",
   description:
-    "Based in New Zealand, Translyx works in private AI, clinical decision support, digital pathology and new diagnostics. We build Privexa and CerviGrade, and bring partner technology to New Zealand.",
+    "Based in New Zealand, Translyx brings proven pathology technology from overseas to local hospitals and laboratories. We also build Privexa for private AI and CerviGrade for cervical screening.",
   path: "/",
 });
 
 /**
  * The page introduces the company first, then follows the three ways it works:
- * software we build, technology we bring, tests we are working towards.
+ * technology we bring, software we build, tests we are working towards.
  */
 function ProductPoints({ items }: { items: { lead: string; rest: string }[] }) {
   return (
@@ -60,8 +60,8 @@ export default function HomePage() {
         </h1>
         <div className="lg:col-span-4">
           <p className="text-[1.1875rem] leading-normal text-ink-body">
-            Based in New Zealand, Translyx builds software for sensitive work and brings proven technology from overseas to
-            hospitals and laboratories here. We support you from the first trial to everyday use.
+            Based in New Zealand, Translyx brings proven technology from overseas to hospitals and laboratories here. We also
+            build our own software for sensitive work, and support you from the first trial to everyday use.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/contact" className={buttonStyles({ size: "lg", className: "max-sm:grow" })}>
@@ -97,12 +97,31 @@ export default function HomePage() {
           <div className="mt-8">
             <RuleList
               items={[
+                { title: "We bring", body: "Proven technology made by partners, with local advice, setup and training." },
                 { title: "We build", body: "Our own software, for work where privacy and clinical judgement matter most." },
-                { title: "We bring", body: "Technology made by partners, with local advice, setup and training." },
                 { title: "We work towards", body: "New diagnostic tests that New Zealand clinics and laboratories need." },
               ]}
             />
           </div>
+        </div>
+      </section>
+
+      {/* We bring */}
+      <section id="bring" aria-labelledby="bring-h" className={cn(container, "scroll-mt-20 pb-20 lg:pb-28")}>
+        <div className="grid gap-x-16 gap-y-4 border-t-2 border-ink pt-8 lg:grid-cols-12">
+          <h2 id="bring-h" className="text-balance text-title font-semibold lg:col-span-7">
+            The technology we bring to New Zealand
+          </h2>
+          <p className="text-[1.125rem] leading-relaxed text-ink-body lg:col-span-5 lg:pt-2">
+            Pathology tools made by our partners. We help laboratories choose them, test them, set them up and learn to use
+            them.{" "}
+            <Link href="/digital-pathology#journey" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
+              Follow one sample through the lab
+            </Link>
+          </p>
+        </div>
+        <div className="mt-10">
+          <PartnerCards />
         </div>
       </section>
 
@@ -168,25 +187,6 @@ export default function HomePage() {
             </div>
             <figcaption className="mt-3 text-[0.9375rem] text-ink-muted">Illustration with made-up data.</figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* We bring */}
-      <section id="bring" aria-labelledby="bring-h" className={cn(container, "scroll-mt-20 pb-20 lg:pb-28")}>
-        <div className="grid gap-x-16 gap-y-4 border-t-2 border-ink pt-8 lg:grid-cols-12">
-          <h2 id="bring-h" className="text-balance text-title font-semibold lg:col-span-7">
-            The technology we bring to New Zealand
-          </h2>
-          <p className="text-[1.125rem] leading-relaxed text-ink-body lg:col-span-5 lg:pt-2">
-            Pathology tools made by our partners. We help laboratories choose them, test them, set them up and learn to use
-            them.{" "}
-            <Link href="/digital-pathology#journey" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
-              Follow one sample through the lab
-            </Link>
-          </p>
-        </div>
-        <div className="mt-10">
-          <PartnerCards />
         </div>
       </section>
 

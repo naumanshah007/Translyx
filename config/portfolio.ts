@@ -14,12 +14,12 @@ export interface PortfolioItem {
 }
 
 export const portfolio: PortfolioItem[] = [
-  { name: "Privexa", href: "/privexa", maker: "Translyx", status: "Available on request" },
-  { name: "Privexa for pathology slides", href: "/privexa/wsi", maker: "Translyx", status: "Under validation" },
-  { name: "CerviGrade", href: "/cervigrade", maker: "Translyx", status: "Under clinical validation" },
   { name: "Aiforia", href: "/products/aiforia", maker: "Partner", status: "Available" },
   // TODO: confirm with Algoscope. Their page says representation is being
   // finalised, while config/products.ts lists the product as "available".
   { name: "Algoscope", href: "/products/algoscope", maker: "Partner", status: "Partnership being finalised" },
+  { name: "Privexa", href: "/privexa", maker: "Translyx", status: "Available on request" },
+  { name: "Privexa for pathology slides", href: "/privexa/wsi", maker: "Translyx", status: "Under validation" },
+  { name: "CerviGrade", href: "/cervigrade", maker: "Translyx", status: "Under clinical validation" },
   { name: "Trace", href: "/pipeline/trace", maker: "Translyx", status: "Under evaluation, not launched" },
 ];

@@ -85,6 +85,17 @@ function DiagnosticsArt() {
 
 const fields = [
   {
+    title: "Digital pathology",
+    body: "Help for laboratories to read slides and track every sample.",
+    names: "Aiforia and Algoscope",
+    source: "Made by our partners",
+    href: "/digital-pathology",
+    tone: "bg-brand-soft text-ink",
+    soft: "text-ink-body",
+    rule: "border-ink/30",
+    photo: "/digital-pathology-slide.webp",
+  },
+  {
     title: "Private AI",
     body: "Use AI on sensitive work without giving away private details.",
     names: "Privexa",
@@ -105,17 +116,6 @@ const fields = [
     soft: "text-brand-tint",
     rule: "border-white/40",
     art: <DecisionArt />,
-  },
-  {
-    title: "Digital pathology",
-    body: "Help for laboratories to read slides and track every sample.",
-    names: "Aiforia and Algoscope",
-    source: "Made by our partners",
-    href: "/digital-pathology",
-    tone: "bg-brand-soft text-ink",
-    soft: "text-ink-body",
-    rule: "border-ink/30",
-    photo: "/digital-pathology-slide.webp",
   },
   {
     title: "New diagnostics",
@@ -144,7 +144,7 @@ export function FourFields() {
             className={f.tone}
           >
             <Link href={f.href} className="group grid h-full grid-cols-[7.75rem_1fr] focus-visible:outline-offset-[-6px] sm:flex sm:flex-col">
-              <div aria-hidden className={cn("sm:h-[220px]", f.photo ? "relative" : "flex items-center pl-4 sm:block sm:px-7 sm:pt-9")}>
+              <div aria-hidden className={cn("sm:h-[220px]", f.photo ? "ff-photo relative" : "flex items-center pl-4 sm:block sm:px-7 sm:pt-9")}>
                 {f.photo ? (
                   <Image src={f.photo} alt="" fill priority sizes="(min-width: 1280px) 36vw, (min-width: 640px) 60vw, 480px" className="object-cover" />
                 ) : (

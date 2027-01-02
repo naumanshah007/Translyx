@@ -45,7 +45,7 @@ export default function CompanyPage() {
       />
       <PageHero
         title="We help good technology earn trust in healthcare."
-        lead={<p>From our base in Auckland, we build software for sensitive work and bring proven diagnostic technology to the people who need it here.</p>}
+        lead={<p>From our base in Auckland, we bring proven diagnostic technology to the people who need it here. We also build our own software for sensitive work.</p>}
         primary={{ label: "Talk to us", href: "/contact" }}
       />
 
@@ -83,9 +83,9 @@ export default function CompanyPage() {
       <Section id="what-we-do" title="What we do">
         <IconGrid
           items={[
+            { icon: "link", title: "Bring in proven technology", body: "Aiforia and Algoscope, made by our partners and supported by us.", href: "/partners" },
             { icon: "protect", title: "Build Privexa", body: "Lets organisations use AI while keeping private details protected.", href: "/privexa" },
             { icon: "pathway", title: "Build CerviGrade", body: "Supports cervical screening decisions. Under clinical validation.", href: "/cervigrade" },
-            { icon: "link", title: "Bring in partners", body: "Aiforia and Algoscope, made by our partners and supported by us.", href: "/partners" },
           ]}
         />
       </Section>
