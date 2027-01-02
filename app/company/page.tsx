@@ -45,7 +45,7 @@ export default function CompanyPage() {
       />
       <PageHero
         title="We help good technology earn trust in healthcare."
-        lead={<p>Translyx is a New Zealand company. We build software for sensitive work, and bring proven diagnostic technology to the people who need it here.</p>}
+        lead={<p>From our base in Auckland, we build software for sensitive work and bring proven diagnostic technology to the people who need it here.</p>}
         primary={{ label: "Talk to us", href: "/contact" }}
       />
 

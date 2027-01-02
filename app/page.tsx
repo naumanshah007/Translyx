@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "Translyx — Technology for Trusted AI, Diagnostics and Clinical Transformation",
   description:
-    "Translyx is a New Zealand technology company working in private AI, clinical decision support, digital pathology and new diagnostics. We build Privexa and CerviGrade, and bring partner technology to New Zealand.",
+    "Based in New Zealand, Translyx works in private AI, clinical decision support, digital pathology and new diagnostics. We build Privexa and CerviGrade, and bring partner technology to New Zealand.",
   path: "/",
 });
 
@@ -60,8 +60,8 @@ export default function HomePage() {
         </h1>
         <div className="lg:col-span-4">
           <p className="text-[1.1875rem] leading-normal text-ink-body">
-            Translyx is a New Zealand company. We build our own software, bring in proven technology from partners, and
-            help people put it to work safely.
+            Based in New Zealand, Translyx builds software for sensitive work and brings proven technology from overseas to
+            hospitals and laboratories here. We support you from the first trial to everyday use.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/contact" className={buttonStyles({ size: "lg", className: "max-sm:grow" })}>
