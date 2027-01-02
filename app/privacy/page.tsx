@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   const email = siteConfig.company.email;
   return (
-    <LegalPage title="Privacy Policy" updated="October 2026">
+    <LegalPage title="Privacy Policy" updated="January 2027">
       <div>
         <p>
           This policy explains how {siteConfig.companyName} (&ldquo;Translyx&rdquo;, &ldquo;we&rdquo;) handles personal
@@ -33,7 +33,16 @@ export default function PrivacyPage() {
         <p>
           Like most websites, our hosting infrastructure may process standard technical information such as IP address,
           browser type and request logs to deliver and secure the site. This website does not use advertising or analytics
-          cookies. Embedded videos are served from YouTube&apos;s privacy-enhanced domain and load only when you choose to
+          cookies.
+        </p>
+        <p>
+          We count visits with Vercel Web Analytics, a service from the company that hosts this site. It records the page
+          viewed, the time, the site you came from, your approximate location, and your device and browser type. It does not
+          use cookies or show us who you are. It tells repeat views apart using a code made from your request, which is
+          discarded after 24 hours. We also count how many enquiry forms are sent, but not what is written in them.
+        </p>
+        <p>
+          Embedded videos are served from YouTube&apos;s privacy-enhanced domain and load only when you choose to
           play them; YouTube&apos;s own privacy policy then applies.
         </p>
       </div>

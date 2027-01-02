@@ -102,3 +102,64 @@
   .four-fields > li:first-child { grid-column: span 2; padding-left: var(--edge); }
   .four-fields > li:last-child { grid-column: span 2; padding-right: var(--edge); }
 }
+
+/* ---------- Digital pathology: follow one sample ----------
+   The drawing stays in view while the steps scroll past. It sits above the
+   words on phones and tablets, and beside them on wide or short screens. */
+.sj-pin {
+  position: sticky;
+  top: 69px;
+  z-index: 10;
+  height: 42svh;
+  transition: background-color 0.7s ease;
+}
+.sj-pin[data-step="0"] { background-color: #EDF2FC; }
+.sj-pin[data-step="1"] { background-color: #0F1F4D; }
+.sj-pin[data-step="2"] { background-color: #2448B4; }
+.sj-pin[data-step="3"] { background-color: #E6F3D8; }
+.sj-art { height: 100%; padding: 0.75rem 1rem; }
+.sj-step {
+  display: flex;
+  min-height: 58svh;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+.sj-step + .sj-step { border-top: 1px solid #D3DDF2; }
+@media (min-width: 640px) { .sj-step { padding-inline: 1.5rem; } }
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 560px) {
+  .sj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sj-pin { align-self: start; height: calc(100svh - 69px); }
+  .sj-step { min-height: calc(100svh - 69px); padding: 3rem max(1.5rem, calc((100vw - 1360px) / 2 + 2rem)) 3rem clamp(1.5rem, 5vw, 5rem); }
+}
+@media (min-width: 1024px) {
+  .sj-pin { top: 77px; height: calc(100svh - 77px); }
+  .sj-art { padding: 2rem clamp(1.5rem, 4vw, 4rem); }
+}
+
+.sj-tissue, .sj-label, .sj-glass, .sj-cover, .sj-covered, .sj-micro, .sj-folds, [class^="sj-only"] { transition: 0.8s cubic-bezier(0.6, 0, 0.2, 1); transition-property: transform, opacity; }
+[class^="sj-only"], .sj-glass, .sj-micro, .sj-covered { opacity: 0; }
+[data-step="0"] .sj-only-0, [data-step="1"] .sj-only-1, [data-step="2"] .sj-only-2, [data-step="3"] .sj-only-3,
+[data-step="2"] .sj-glass, [data-step="3"] .sj-glass, [data-step="2"] .sj-micro, [data-step="3"] .sj-micro,
+[data-step="3"] .sj-covered { opacity: 1; }
+[data-step="2"] .sj-folds, [data-step="3"] .sj-folds { opacity: 0; }
+.sj-stage .sj-tissue { transform: translate(320px, 262px) scale(1.15); }
+.sj-stage .sj-label { transform: translate(214px, 358px); }
+.sj-stage[data-step="1"] .sj-tissue { transform: translate(208px, 300px) scale(1.4); }
+.sj-stage[data-step="1"] .sj-label { transform: translate(398px, 130px); }
+.sj-stage[data-step="2"] .sj-tissue, .sj-stage[data-step="3"] .sj-tissue { transform: translate(436px, 280px) scale(1.95); }
+.sj-stage[data-step="2"] .sj-label, .sj-stage[data-step="3"] .sj-label { transform: translate(29px, 230px); }
+.sj-glass { transform: translateY(40px); }
+[data-step="2"] .sj-glass, [data-step="3"] .sj-glass { transform: none; }
+.sj-cover { transform: scaleX(0); }
+[data-step="3"] .sj-cover { transform: scaleX(1); }
+.sj-draw { stroke-dasharray: 1; }
+.sj-pop { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-step="1"] .sj-only-1 .sj-draw, [data-step="2"] .sj-only-2 .sj-draw { animation: liDraw 1s 0.6s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  [data-step="3"] .sj-pop { animation: liPop 0.5s 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+  [data-step="3"] .sj-covered { transition-delay: 0.5s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sj *, .sj-pin { transition: none !important; }
+}

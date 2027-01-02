@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { BoundaryDemo } from "@/components/home/BoundaryDemo";
 import { FourFields } from "@/components/home/FourFields";
 import { ClosingCta, IconGrid, RuleList, Section, container } from "@/components/site/blocks";
+import { FounderPhoto } from "@/components/site/FounderPhoto";
 import { PartnerCards } from "@/components/site/PartnerCards";
 import { ProductPicture } from "@/components/site/ProductPicture";
 import { buttonStyles } from "@/components/ui/buttonStyles";
@@ -79,11 +79,8 @@ export default function HomePage() {
       {/* Who we are */}
       <section aria-labelledby="company" className={cn(container, "grid items-center gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-28")}>
         <figure className="lg:col-span-5">
-          <Image
-            src="/images/leadership/ehsan-presenting.jpg"
+          <FounderPhoto
             alt="Dr Ehsan Ullah speaking at a pathology conference"
-            width={1200}
-            height={1600}
             sizes="(min-width: 1024px) 520px, 100vw"
             className="h-[340px] w-full rounded-[14px] object-cover object-[50%_26%] sm:h-[460px] lg:h-[600px]"
           />
@@ -182,7 +179,10 @@ export default function HomePage() {
           </h2>
           <p className="text-[1.125rem] leading-relaxed text-ink-body lg:col-span-5 lg:pt-2">
             Pathology tools made by our partners. We help laboratories choose them, test them, set them up and learn to use
-            them.
+            them.{" "}
+            <Link href="/digital-pathology#journey" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
+              Follow one sample through the lab
+            </Link>
           </p>
         </div>
         <div className="mt-10">

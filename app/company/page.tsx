@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FounderPhoto } from "@/components/site/FounderPhoto";
 
 import { ClosingCta, IconGrid, JsonLd, PageHero, RuleList, Section, container } from "@/components/site/blocks";
 import { siteConfig } from "@/config/site";
@@ -52,12 +52,11 @@ export default function CompanyPage() {
       <section id="leadership" aria-labelledby="lead-h" className="scroll-mt-20">
         <div className="grid bg-ink text-white lg:grid-cols-2">
           <div className="relative min-h-[420px] lg:min-h-[620px]">
-            <Image
-              src="/images/leadership/ehsan-presenting.jpg"
+            <FounderPhoto
               alt="Dr Ehsan Ullah speaking at a conference podium"
-              fill
+              priority
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_26%] lg:object-[50%_35%]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_26%] lg:object-[50%_35%]"
             />
           </div>
           <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:py-20 lg:pl-20 lg:pr-[max(2rem,calc((100vw-1360px)/2+2rem))]">

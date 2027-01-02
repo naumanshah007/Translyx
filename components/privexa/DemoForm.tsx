@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { demoInterests } from "@/config/privexa";
 import { siteConfig } from "@/config/site";
 import { LiveIcon } from "@/components/ui/LiveIcon";
+import { countEnquiry } from "@/lib/visits";
 import { buttonStyles } from "@/components/ui/buttonStyles";
 import { choice, choiceOff, choiceOn, field, fieldLabel as label } from "@/components/ui/fieldStyles";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,7 @@ export function DemoForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
+      countEnquiry("demo");
     } catch {
       setStatus("error");
     }

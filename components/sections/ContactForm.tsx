@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { countEnquiry } from "@/lib/visits";
 import { buttonStyles } from "@/components/ui/buttonStyles";
 import { choice, choiceOff, choiceOn, field, fieldLabel } from "@/components/ui/fieldStyles";
 import { LiveIcon } from "@/components/ui/LiveIcon";
@@ -87,6 +88,7 @@ export function ContactForm() {
       }
 
       setSubmitStatus("success");
+      countEnquiry("contact");
       setFormData({ name: "", email: "", organization: "", inquiryType: "", message: "", company_website: "" });
     } catch (error) {
       console.error("Form submission error:", error);

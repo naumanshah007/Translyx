@@ -55,8 +55,8 @@ export function BrandLogo({
   markClassName,
   showWordmark = true,
 }: BrandLogoProps) {
-  const src = showWordmark ? "/logo-lockup.png" : "/logo-mark.png";
-  const intrinsic = showWordmark ? { width: 760, height: 207 } : { width: 239, height: 207 };
+  const src = showWordmark ? "/logo-lockup.webp" : "/logo-mark.png";
+  const intrinsic = showWordmark ? { width: 456, height: 124 } : { width: 239, height: 207 };
 
   const img = (
     <Image

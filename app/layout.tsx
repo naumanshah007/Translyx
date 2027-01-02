@@ -1,3 +1,4 @@
+import { VisitCounter } from "@/components/site/VisitCounter";
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
@@ -174,6 +175,7 @@ export default function RootLayout({
           <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
           <Footer />
         </div>
+        <VisitCounter />
       </body>
     </html>
   );
