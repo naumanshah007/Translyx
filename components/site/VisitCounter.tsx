@@ -3,7 +3,7 @@
  * without anything after the "?", so links can never leak personal details.
  */
 const setup = `window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-window.va("beforeSend",function(e){return Object.assign({},e,{url:e.url.split(/[?#]/)[0]})});`;
+window.va("beforeSend",function(e){var to=window.countAs;window.countAs=undefined;return Object.assign({},e,{url:to?location.origin+to:e.url.split(/[?#]/)[0]})});`;
 
 export function VisitCounter() {
   if (process.env.VERCEL_ENV !== "production") return null;
