@@ -11,6 +11,8 @@ export const metadata = pageMetadata({
 const faqs = [
   { q: "Is Privexa a separate company?", a: "No. Translyx Limited, a New Zealand technology company, builds and offers Privexa." },
   { q: "Does Privexa replace our AI provider?", a: "No. Privexa sits between your organisation and the AI models you approve. You keep your choice of model, and your privacy rules stay the same when you change it." },
+  { q: "Can we use just one part of Privexa?", a: "Yes. Chat, Images, Cloud Shield and Scribe are also built as separate products, each with its own sign-in. Each part is at a different stage, so check its status first." },
+  { q: "Does Privexa work with Microsoft Copilot?", a: "We have a technical pilot called Privexa Shield. You check a draft in a private workspace, then use its masked version through a Privexa agent in Copilot or Teams. It has only used made-up data so far, and it does not protect ordinary Copilot chats." },
   { q: "Can you guarantee nothing will leak?", a: "No system can honestly promise that. Privexa is designed to share as little as possible, to stop when it cannot confirm protection, and to record what was cleared to leave." },
   { q: "Is pathology slide protection ready to use?", a: "It is built and in extended validation. We run evaluations on your own slides to confirm that it fits." },
   { q: "Can we run Privexa ourselves?", a: "Private cloud, on-premises and restricted setups are part of our direction. We scope each one with the customer." },

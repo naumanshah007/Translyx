@@ -43,6 +43,7 @@ export const navigation: NavItem[] = [
         links: [
           { label: "Privexa", href: "/privexa", description: "Use AI without sharing private details" },
           { label: "Privexa for pathology slides", href: "/privexa/wsi", description: "Under validation" },
+          { label: "Privexa for Microsoft 365", href: "/privexa/microsoft-365", description: "Technical pilot for Copilot and Teams" },
           { label: "Platform and API", href: "/privexa/platform", description: "Put Privexa inside your product" },
           { label: "Deployment", href: "/privexa/deployment", description: "Hosted, private cloud or on-premises" },
           { label: "CerviGrade", href: "/cervigrade", description: "Cervical screening support, under clinical validation" },

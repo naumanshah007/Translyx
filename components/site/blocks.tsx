@@ -269,7 +269,7 @@ export function CheckList({ items, no, columns }: { items: string[]; no?: boolea
 }
 
 /** Solid blocks showing how something flows from one party to the next. */
-export function FlowStrip({ items, label }: { items: { title: string; body: string }[]; label: string }) {
+export function FlowStrip({ items, label }: { items: { title: string; body: string; detail?: React.ReactNode }[]; label: string }) {
   const tones = ["bg-brand-soft text-ink", "bg-brand text-white", "bg-ink text-white"];
   return (
     <ol aria-label={label} className="grid md:grid-cols-3">
@@ -285,6 +285,7 @@ export function FlowStrip({ items, label }: { items: { title: string; body: stri
         >
           <h2 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.025em]">{item.title}</h2>
           <p className={cn("mt-3 max-w-[34ch] text-[1.0625rem]", i === 0 ? "text-ink-body" : "text-brand-tint")}>{item.body}</p>
+          {item.detail && <div className="mt-6">{item.detail}</div>}
           {i < 2 && (
             <span
               aria-hidden

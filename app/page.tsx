@@ -147,6 +147,7 @@ export default function HomePage() {
                   { lead: "Works across", rest: "text, documents, images and audio." },
                   { lead: "You choose", rest: "which AI models are approved." },
                   { lead: "Every request is recorded,", rest: "so you can show exactly what left." },
+                  { lead: "Use all of it, or one part:", rest: "chat, images, cloud data or notes." },
                 ]}
               />
             </div>

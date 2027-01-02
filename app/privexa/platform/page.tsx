@@ -1,5 +1,9 @@
+import Link from "next/link";
+
 import { PrivexaSubnav } from "@/components/privexa/Chrome";
+import { StatusBadge } from "@/components/privexa/ui";
 import { ClosingCta, FlowStrip, IconGrid, PageHero, Section } from "@/components/site/blocks";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -40,6 +44,21 @@ export default function PlatformPage() {
             { icon: "server", title: "Run it beside yours", body: "Deploy Privexa privately, next to your platform." },
           ]}
         />
+      </Section>
+
+      <Section
+        id="business-apps"
+        layout="split"
+        title="A layer between your business apps and AI"
+        lead={<StatusBadge status="technical" />}
+      >
+        <p className="max-w-[60ch] text-[1.1875rem] leading-relaxed text-ink-body">
+          Privexa Shield adds a check before AI is used. Your app sends it a draft, gets back a masked version, and passes that on
+          only after someone approves it. The same pilot includes an agent for Microsoft 365 Copilot and Teams.
+        </p>
+        <Link href="/privexa/microsoft-365" className={buttonStyles({ variant: "text", className: "mt-4" })}>
+          Privexa for Microsoft 365
+        </Link>
       </Section>
 
       <Section id="who" title="Made for software that holds sensitive data" tone="soft">

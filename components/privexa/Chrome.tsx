@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { label: "Overview", href: "/privexa" },
   { label: "Pathology slides", href: "/privexa/wsi" },
+  { label: "Microsoft 365", href: "/privexa/microsoft-365" },
   { label: "Platform and API", href: "/privexa/platform" },
   { label: "Deployment", href: "/privexa/deployment" },
   { label: "Trust and status", href: "/trust" },

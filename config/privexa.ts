@@ -6,11 +6,12 @@
  * the underlying capability has genuinely reached that stage.
  */
 
-export type CapabilityStatus = "available" | "pilot" | "controlled" | "validation" | "research";
+export type CapabilityStatus = "available" | "pilot" | "technical" | "controlled" | "validation" | "research";
 
 export const statusMeta: Record<CapabilityStatus, { label: string; description: string }> = {
   available: { label: "Available", description: "Built and ready for organisations to use, under a commercial agreement." },
   pilot: { label: "Pilot", description: "In use with selected organisations, with our supervision." },
+  technical: { label: "Technical pilot", description: "Built and working with made-up data only. Not ready for real customer information." },
   controlled: { label: "Available on request", description: "Built and working. Access is granted one organisation at a time." },
   validation: { label: "Under validation", description: "Built, and now going through extended testing." },
   research: { label: "Research", description: "Early work. Not offered for everyday use." },
@@ -109,6 +110,13 @@ export const modules: {
     href: "/privexa/wsi",
   },
   {
+    id: "cloud-shield",
+    name: "Privexa Cloud Shield",
+    summary: "Swaps private fields for stand-ins before data goes to a cloud platform.",
+    includes: ["Column-by-column rules", "Cloud connectors", "Controlled restore"],
+    status: "validation",
+  },
+  {
     id: "scribe",
     name: "Privexa Scribe",
     summary: "Turns speech into text locally, then protects it before any AI sees it.",
@@ -129,6 +137,66 @@ export const modules: {
     includes: ["Protected programmatic AI", "Gateway access", "Integration support"],
     status: "controlled",
     href: "/privexa/platform",
+  },
+  {
+    id: "microsoft-365",
+    name: "Privexa Shield for Microsoft 365",
+    summary: "Checks a draft privately before its masked version goes to an agent in Copilot or Teams.",
+    includes: ["Private draft check", "Copilot and Teams agent", "Azure OpenAI delivery"],
+    status: "technical",
+    href: "/privexa/microsoft-365",
+  },
+];
+
+/**
+ * Privexa as separate products. Each has its own address and its own sign-in.
+ * Checked against the privexa-chat, privexa-images, privexa-cloud and
+ * privexa-scribe repositories and their live addresses on 2 January 2027.
+ * Add a signIn address only when the site is really up: privexa-cloud and
+ * privexa-scribe both returned "not found" on that date.
+ */
+export const separateProducts: {
+  id: string;
+  name: string;
+  icon: "chat" | "image" | "cloud" | "audio";
+  body: string;
+  points: string[];
+  status: CapabilityStatus;
+  signIn?: string;
+}[] = [
+  {
+    id: "chat",
+    name: "Privexa Chat",
+    icon: "chat",
+    body: "Use approved AI models for everyday work, with private details kept in.",
+    points: ["Chat with a protected copy of your message", "Ask questions of your documents", "Search your own knowledge base"],
+    status: "controlled",
+    signIn: "https://privexa-chat.translyx.co.nz/login/",
+  },
+  {
+    id: "images",
+    name: "Privexa Images",
+    icon: "image",
+    body: "Cover anything in a photo or scan that identifies a person.",
+    points: ["Compare the original and the covered copy side by side", "A reviewer approves each image before it is released", "Export approved images in batches"],
+    status: "controlled",
+    signIn: "https://privexa-images.translyx.co.nz/login/",
+  },
+  {
+    id: "cloud-shield",
+    name: "Privexa Cloud Shield",
+    icon: "cloud",
+    body: "Swap private fields for stand-ins before business data goes to a cloud platform.",
+    points: ["Choose, column by column, what to keep, replace or leave out", "Built to connect to AWS, Azure, Google Cloud, Snowflake and Oracle", "Only authorised people can restore the real values"],
+    status: "validation",
+  },
+  {
+    id: "scribe",
+    name: "Privexa Scribe",
+    icon: "audio",
+    body: "Record a conversation with consent, and get a draft note to check.",
+    points: ["Speech becomes text inside Privexa, not in an outside service", "Private details are protected before AI drafts the note", "A person reviews the result"],
+    status: "pilot",
   },
 ];
 
@@ -191,5 +259,7 @@ export const demoInterests = [
   "Healthcare / Clinical Data",
   "Digital Pathology / WSI",
   "Documents / Knowledge",
+  "Microsoft 365 / Copilot",
+  "Cloud Data",
   "Platform/API Integration",
 ];

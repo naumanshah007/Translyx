@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const statusDot: Record<CapabilityStatus, string> = {
   available: "bg-leaf",
   pilot: "bg-brand-light",
+  technical: "bg-[#D98200]",
   controlled: "bg-brand",
   validation: "bg-[#D98200]",
   research: "bg-ink-muted",

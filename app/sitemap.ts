@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privexa`, lastModified: now, changeFrequency: "weekly", priority: 0.98 },
     { url: `${baseUrl}/cervigrade`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/privexa/wsi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/privexa/microsoft-365`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/privexa/platform`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/privexa/deployment`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/privexa/demo`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },

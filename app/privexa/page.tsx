@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 import { PrivexaSubnav } from "@/components/privexa/Chrome";
-import { StatusTable } from "@/components/privexa/StatusTable";
+import { SeparateProducts } from "@/components/privexa/SeparateProducts";
+import { StatusBadge } from "@/components/privexa/ui";
 import { VideoGallery } from "@/components/privexa/VideoGallery";
 import { WhatAISees } from "@/components/privexa/WhatAISees";
 import { ClosingCta, IconGrid, JsonLd, PageHero, Preview, RuleList, Section, SplitStage, Steps } from "@/components/site/blocks";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import { deploymentModels, privexaLoginUrl, privexaTagline, providers, trustControls } from "@/config/privexa";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -94,10 +96,33 @@ export default function PrivexaPage() {
 
       <Section
         id="modules"
-        title="What it covers, and how ready each part is"
-        lead={<p>Every part shares the same rules and the same record. We list the status openly.</p>}
+        tone="soft"
+        title="Use all of Privexa, or just the part you need"
+        lead={
+          <p>
+            One platform brings everything together. Each part is also built as its own product, with its own sign-in.{" "}
+            <Link href="/trust" className="font-semibold text-brand underline underline-offset-4 hover:text-ink">
+              See the status of every feature
+            </Link>
+          </p>
+        }
       >
-        <StatusTable />
+        <SeparateProducts />
+      </Section>
+
+      <Section
+        id="microsoft-365"
+        layout="split"
+        title="A private check for Microsoft 365"
+        lead={<StatusBadge status="technical" />}
+      >
+        <p className="max-w-[60ch] text-[1.375rem] leading-snug tracking-[-0.01em]">
+          Check a draft in your own workspace first. Then use its masked version through a Privexa agent in Copilot or Teams,
+          and send it to your own Azure OpenAI only when you approve.
+        </p>
+        <Link href="/privexa/microsoft-365" className={buttonStyles({ variant: "text", className: "mt-5" })}>
+          How it works with Microsoft 365
+        </Link>
       </Section>
 
       <Section

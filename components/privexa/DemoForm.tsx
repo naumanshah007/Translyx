@@ -16,6 +16,8 @@ const interestFromParam: Record<string, string> = {
   wsi: "Digital Pathology / WSI",
   documents: "Documents / Knowledge",
   platform: "Platform/API Integration",
+  microsoft: "Microsoft 365 / Copilot",
+  cloud: "Cloud Data",
   trial: "Enterprise AI Privacy",
 };
 
